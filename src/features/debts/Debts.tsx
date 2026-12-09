@@ -42,14 +42,17 @@ export function Debts() {
 
       <Card className="p-5" aria-labelledby="total-title">
         <div className="flex items-center justify-between">
-          <h2 id="total-title" className="text-sm font-medium text-text-muted">
+          <h2 id="total-title" className="section-label">
             {t('totalDebt')}
           </h2>
           <TrendingDown aria-hidden="true" className={cn('size-5', totalTone)} />
         </div>
         <p
           aria-live="polite"
-          className={cn('mt-3 text-4xl font-semibold tracking-tight tabular-nums', totalTone)}
+          className={cn(
+            'mt-3 text-[1.875rem] leading-tight font-semibold lg:text-[2.5rem] tracking-[-0.02em] num',
+            totalTone
+          )}
         >
           {formatCurrency(totalDebt, language)}
         </p>
@@ -58,7 +61,7 @@ export function Debts() {
 
       <Card className="p-5 space-y-4" aria-labelledby="debts-title">
         <header className="flex items-center justify-between gap-3">
-          <h2 id="debts-title" className="text-sm font-medium text-text-muted">
+          <h2 id="debts-title" className="section-label">
             {t('yourDebts')}
           </h2>
           <Button variant="ghost" size="sm" onClick={() => setAddOpen(true)}>
@@ -76,17 +79,20 @@ export function Debts() {
           <>
             {activeDebts.length > 0 ? (
               <div className="space-y-3">
-                <h3 className="text-xs font-medium uppercase tracking-wide text-text-muted">
-                  {t('active')}
-                </h3>
-                <ul className="space-y-2">
+                <h3 className="section-label">{t('active')}</h3>
+                <ul className="divide-y divide-border">
                   {activeDebts.map((debt) => (
-                    <li key={debt.id} className="rounded-md border border-border bg-surface p-3">
-                      <p className="truncate font-medium">{debt.name}</p>
-                      <p className="mt-1 text-xs text-text-muted">
-                        {formatCurrency(debt.amount, language)}
-                      </p>
-                      <div className="mt-3 flex items-center gap-2">
+                    <li
+                      key={debt.id}
+                      className="flex flex-col gap-3 py-3 sm:flex-row sm:items-center"
+                    >
+                      <div className="flex min-w-0 flex-1 items-baseline justify-between gap-3">
+                        <p className="truncate text-sm font-medium">{debt.name}</p>
+                        <p className="num shrink-0 text-sm font-semibold text-negative">
+                          {formatCurrency(debt.amount, language)}
+                        </p>
+                      </div>
+                      <div className="flex items-center justify-end gap-2">
                         <Button size="sm" onClick={() => setPayingDebt(debt)}>
                           <CheckCircle2 aria-hidden="true" className="size-4" />
                           {t('markPaid')}
@@ -96,7 +102,7 @@ export function Debts() {
                             role="menuitem"
                             type="button"
                             onClick={() => setEditingDebt(debt)}
-                            className="flex min-h-11 w-full items-center rounded-md px-3 text-sm hover:bg-surface"
+                            className="flex min-h-11 w-full items-center rounded-md px-3 text-sm hover:bg-surface-hover"
                           >
                             {t('edit')}
                           </button>
@@ -104,7 +110,7 @@ export function Debts() {
                             role="menuitem"
                             type="button"
                             onClick={() => setDeletingDebt(debt)}
-                            className="flex min-h-11 w-full items-center rounded-md px-3 text-sm text-negative hover:bg-surface"
+                            className="flex min-h-11 w-full items-center rounded-md px-3 text-sm text-negative hover:bg-surface-hover"
                           >
                             {t('delete')}
                           </button>
@@ -118,28 +124,25 @@ export function Debts() {
 
             {paidDebts.length > 0 ? (
               <div className="space-y-3">
-                <h3 className="text-xs font-medium uppercase tracking-wide text-text-muted">
-                  {t('paid')}
-                </h3>
-                <ul className="space-y-2">
+                <h3 className="section-label">{t('paid')}</h3>
+                <ul className="divide-y divide-border">
                   {paidDebts.map((debt) => {
                     const paidDate = debt.paidAt ? new Date(debt.paidAt) : null;
                     const hasPaidDate = paidDate !== null && !Number.isNaN(paidDate.getTime());
 
                     return (
-                      <li
-                        key={debt.id}
-                        className="rounded-md border border-border bg-surface p-3 opacity-70"
-                      >
+                      <li key={debt.id} className="py-3">
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
-                            <p className="truncate font-medium">{debt.name}</p>
-                            <p className="mt-1 text-xs text-text-muted">
+                            <p className="truncate text-sm font-medium text-text-muted">
+                              {debt.name}
+                            </p>
+                            <p className="num mt-0.5 text-xs text-text-muted line-through decoration-text-muted/50">
                               {formatCurrency(debt.amount, language)}
                             </p>
                           </div>
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-medium text-positive">
+                            <span className="rounded-sm bg-positive-soft px-1.5 py-0.5 text-xs font-medium text-positive">
                               {t('paidBadge')}
                             </span>
                             <ActionMenu label={t('actions')}>
@@ -147,7 +150,7 @@ export function Debts() {
                                 role="menuitem"
                                 type="button"
                                 onClick={() => setEditingDebt(debt)}
-                                className="flex min-h-11 w-full items-center rounded-md px-3 text-sm hover:bg-surface"
+                                className="flex min-h-11 w-full items-center rounded-md px-3 text-sm hover:bg-surface-hover"
                               >
                                 {t('edit')}
                               </button>
@@ -155,7 +158,7 @@ export function Debts() {
                                 role="menuitem"
                                 type="button"
                                 onClick={() => setDeletingDebt(debt)}
-                                className="flex min-h-11 w-full items-center rounded-md px-3 text-sm text-negative hover:bg-surface"
+                                className="flex min-h-11 w-full items-center rounded-md px-3 text-sm text-negative hover:bg-surface-hover"
                               >
                                 {t('delete')}
                               </button>
@@ -163,7 +166,7 @@ export function Debts() {
                           </div>
                         </div>
                         {hasPaidDate ? (
-                          <p className="mt-2 text-xs text-text-muted">
+                          <p className="num mt-1 text-xs text-text-muted">
                             {t('paidOn', { date: formatDate(paidDate, language) })}
                           </p>
                         ) : null}

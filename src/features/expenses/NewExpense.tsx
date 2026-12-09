@@ -154,13 +154,16 @@ export function NewExpense() {
           />
 
           {error ? (
-            <p role="alert" className="text-sm text-negative">
+            <p role="alert" className="rounded-md bg-negative-soft px-3 py-2 text-sm text-negative">
               {error}
             </p>
           ) : null}
 
           {saved ? (
-            <p role="status" className="text-sm text-positive">
+            <p
+              role="status"
+              className="rounded-md bg-positive-soft px-3 py-2 text-sm text-positive"
+            >
               {t('saved')}
             </p>
           ) : null}

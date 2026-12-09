@@ -75,7 +75,7 @@ export function PayDebtDialog({ debt, onClose }: { debt: Debt; onClose: () => vo
       }
     >
       {error ? (
-        <p role="alert" className="text-sm text-negative">
+        <p role="alert" className="rounded-md bg-negative-soft px-3 py-2 text-sm text-negative">
           {error}
         </p>
       ) : null}
