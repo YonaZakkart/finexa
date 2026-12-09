@@ -105,7 +105,7 @@ function ImpactDialog({
       }
     >
       {error ? (
-        <p role="alert" className="text-sm text-negative">
+        <p role="alert" className="rounded-md bg-negative-soft px-3 py-2 text-sm text-negative">
           {error}
         </p>
       ) : null}
@@ -275,7 +275,7 @@ function EditExpenseForm({ expense }: { expense: Transaction }) {
           />
 
           {error && !impact ? (
-            <p role="alert" className="text-sm text-negative">
+            <p role="alert" className="rounded-md bg-negative-soft px-3 py-2 text-sm text-negative">
               {error}
             </p>
           ) : null}
