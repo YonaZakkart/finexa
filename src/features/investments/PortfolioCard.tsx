@@ -10,6 +10,7 @@ import { cn } from '@/lib/cn';
 import { formatCurrency } from '@/lib/format';
 import type { SupportedLanguage } from '@/lib/language';
 import type { Portfolio } from '@/types';
+import { StatusPill } from './StatusPill';
 
 export interface PortfolioCardProps {
   portfolio: Portfolio;
@@ -32,7 +33,7 @@ export function PortfolioCard({
   const hasActions = Boolean(onEdit || onDelete);
 
   return (
-    <Card className="relative p-0 transition-colors hover:bg-surface">
+    <Card className="relative p-0 transition-colors duration-150 hover:border-border-strong">
       <Link
         to={`/investments/${portfolio.id}`}
         aria-label={`${portfolio.name} — ${t('viewPortfolio')}`}
@@ -40,47 +41,47 @@ export function PortfolioCard({
       >
         <div className={cn('flex items-start justify-between gap-3', hasActions && 'pr-12')}>
           <div className="min-w-0">
-            <h3 className="truncate text-lg font-semibold tracking-tight">{portfolio.name}</h3>
+            <h3 className="truncate text-base font-semibold tracking-[-0.01em]">
+              {portfolio.name}
+            </h3>
             <p className="mt-1 text-xs text-text-muted">
               {t(`types.${portfolio.type}`)} · {portfolio.broker}
             </p>
           </div>
-          <Briefcase aria-hidden="true" className="size-5 shrink-0 text-accent" />
+          <Briefcase aria-hidden="true" className="size-4 shrink-0 text-text-muted" />
         </div>
 
         <div className="mt-4">
-          <p className="text-xs font-medium text-text-muted">{t('currentBalance')}</p>
+          <p className="section-label">{t('currentBalance')}</p>
           <p
             className={cn(
-              'mt-1 text-2xl font-semibold tracking-tight tabular-nums',
+              'num mt-1.5 text-2xl font-semibold tracking-[-0.02em]',
               PORTFOLIO_STATUS_TONE[status]
             )}
           >
             {formatCurrency(portfolio.currentBalance, language)}
           </p>
-          <p className={cn('mt-1 text-xs font-medium', PORTFOLIO_STATUS_TONE[status])}>
-            {t(`status.${status}`)}
-          </p>
+          <StatusPill status={status} className="mt-2" />
         </div>
 
-        <dl className="mt-4 grid grid-cols-3 gap-2 border-t border-border pt-3">
+        <dl className="mt-5 grid grid-cols-3 gap-2 border-t border-border pt-3">
           <div>
-            <dt className="text-[11px] font-medium text-text-muted">{t('invested')}</dt>
-            <dd className="mt-0.5 text-xs font-semibold tabular-nums text-positive">
+            <dt className="text-xs font-medium text-text-muted">{t('invested')}</dt>
+            <dd className="num mt-0.5 text-sm font-semibold text-positive">
               {formatCurrency(totals.investedTotal, language)}
             </dd>
           </div>
           <div>
-            <dt className="text-[11px] font-medium text-text-muted">{t('commissions')}</dt>
-            <dd className="mt-0.5 text-xs font-semibold tabular-nums text-negative">
+            <dt className="text-xs font-medium text-text-muted">{t('commissions')}</dt>
+            <dd className="num mt-0.5 text-sm font-semibold text-negative">
               {formatCurrency(totals.commissionsTotal, language)}
             </dd>
           </div>
           <div>
-            <dt className="text-[11px] font-medium text-text-muted">{t('residual')}</dt>
+            <dt className="text-xs font-medium text-text-muted">{t('residual')}</dt>
             <dd
               className={cn(
-                'mt-0.5 text-xs font-semibold tabular-nums',
+                'num mt-0.5 text-sm font-semibold',
                 totals.residualTotal < 0 ? 'text-negative' : 'text-text-muted'
               )}
             >
@@ -98,7 +99,7 @@ export function PortfolioCard({
                 role="menuitem"
                 type="button"
                 onClick={() => onEdit(portfolio)}
-                className="flex min-h-11 w-full items-center rounded-md px-3 text-sm hover:bg-surface"
+                className="flex min-h-11 w-full items-center rounded-md px-3 text-sm hover:bg-surface-hover"
               >
                 {t('edit')}
               </button>
@@ -108,7 +109,7 @@ export function PortfolioCard({
                 role="menuitem"
                 type="button"
                 onClick={() => onDelete(portfolio)}
-                className="flex min-h-11 w-full items-center rounded-md px-3 text-sm text-negative hover:bg-surface"
+                className="flex min-h-11 w-full items-center rounded-md px-3 text-sm text-negative hover:bg-surface-hover"
               >
                 {t('delete')}
               </button>
