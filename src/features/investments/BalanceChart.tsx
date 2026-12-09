@@ -11,6 +11,12 @@ import {
   YAxis,
 } from 'recharts';
 import { Card } from '@/components/ui/Card';
+import {
+  CHART_AXIS_TICK,
+  CHART_GRID_STROKE,
+  CHART_LEGEND_STYLE,
+  CHART_TOOLTIP_STYLE,
+} from '@/components/ui/chart-theme';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { getLocalDateString } from '@/lib/date';
 import { formatCompactNumber, formatCurrency, formatShortDate } from '@/lib/format';
@@ -73,7 +79,7 @@ export function BalanceChart({
     return (
       <Card className="space-y-4 p-5" aria-busy="true">
         <Skeleton className="h-4 w-32 rounded-md" />
-        <Skeleton className="h-56 w-full rounded-md" />
+        <Skeleton className="h-56 w-full rounded-md sm:h-72" />
       </Card>
     );
   }
@@ -82,14 +88,14 @@ export function BalanceChart({
     <Card className="space-y-4 p-5" aria-labelledby="balance-chart-title">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 id="balance-chart-title" className="text-sm font-medium text-text-muted">
+          <h2 id="balance-chart-title" className="section-label">
             {t('chart.title')}
           </h2>
           <p className="mt-1 text-xs text-text-muted">{t('chart.subtitle')}</p>
         </div>
       </div>
 
-      <fieldset className="flex gap-2 border-0 p-0">
+      <fieldset className="inline-flex gap-0.5 rounded-md border border-border bg-bg p-0.5">
         <legend className="sr-only">{t('chart.range')}</legend>
         {RANGE_KEYS.map((key) => (
           <button
@@ -99,8 +105,8 @@ export function BalanceChart({
             aria-pressed={range === key}
             className={
               range === key
-                ? 'min-h-11 rounded-md bg-accent px-3 text-xs font-semibold text-text-inverse'
-                : 'min-h-11 rounded-md border border-border px-3 text-xs font-medium text-text-muted hover:bg-surface hover:text-text'
+                ? 'num min-h-11 min-w-11 cursor-pointer rounded-[0.3125rem] bg-surface-hover px-3 text-sm font-medium text-text shadow-[inset_0_0_0_1px_var(--color-border-strong)]'
+                : 'num min-h-11 min-w-11 cursor-pointer rounded-[0.3125rem] px-3 text-sm font-medium text-text-muted transition-colors duration-150 hover:text-text'
             }
           >
             {t(`chart.range${key}`)}
@@ -109,7 +115,10 @@ export function BalanceChart({
       </fieldset>
 
       {loadFailed ? (
-        <p role="alert" className="py-6 text-center text-sm text-negative">
+        <p
+          role="alert"
+          className="rounded-md bg-negative-soft px-3 py-6 text-center text-sm text-negative"
+        >
           {t('chart.loadError')}
         </p>
       ) : snapshots.length === 0 ? (
@@ -119,36 +128,35 @@ export function BalanceChart({
         </div>
       ) : (
         <>
-          <div className="h-56 w-full" role="img" aria-label={t('chart.title')}>
+          <div className="h-56 w-full sm:h-72" role="img" aria-label={t('chart.title')}>
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.08)" />
+                <CartesianGrid stroke={CHART_GRID_STROKE} vertical={false} />
                 <XAxis
                   dataKey="date"
-                  tick={{ fill: 'var(--color-text-muted)', fontSize: 11 }}
+                  tick={CHART_AXIS_TICK}
+                  axisLine={false}
+                  tickLine={false}
                   tickFormatter={(value) => formatShortDate(String(value), language)}
                   minTickGap={24}
                 />
                 <YAxis
                   width={48}
-                  tick={{ fill: 'var(--color-text-muted)', fontSize: 11 }}
+                  tick={CHART_AXIS_TICK}
+                  axisLine={false}
+                  tickLine={false}
                   tickFormatter={(value) => formatCompactNumber(Number(value), language)}
                 />
                 <Tooltip
-                  contentStyle={{
-                    background: 'var(--color-bg-elevated)',
-                    border: '1px solid var(--color-border-strong)',
-                    borderRadius: 8,
-                    color: 'var(--color-text)',
-                  }}
-                  labelStyle={{ color: 'var(--color-text)' }}
-                  itemStyle={{ color: 'var(--color-text)' }}
+                  {...CHART_TOOLTIP_STYLE}
+                  cursor={{ stroke: 'var(--color-border-strong)' }}
                   labelFormatter={(value) => formatShortDate(String(value), language)}
                   formatter={(value) => formatCurrency(Number(value), language)}
                 />
                 <Legend
-                  wrapperStyle={{ color: 'var(--color-text)' }}
-                  formatter={(value) => <span className="text-text">{value}</span>}
+                  iconType="plainline"
+                  wrapperStyle={CHART_LEGEND_STYLE}
+                  formatter={(value) => <span className="text-text-muted">{value}</span>}
                 />
                 <Line
                   type="stepAfter"
@@ -165,7 +173,8 @@ export function BalanceChart({
                   dataKey="invested"
                   name={t('chart.invested')}
                   stroke="var(--color-positive)"
-                  strokeWidth={2}
+                  strokeWidth={1.5}
+                  strokeDasharray="4 4"
                   dot={false}
                   isAnimationActive={false}
                 />
