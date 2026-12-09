@@ -288,9 +288,7 @@ export function NewInvestment() {
 
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
         <Card className="space-y-4 p-5">
-          <h2 className="text-sm font-medium text-text-muted">
-            {t('newInvestment.depositSection')}
-          </h2>
+          <h2 className="section-label">{t('newInvestment.depositSection')}</h2>
           <div className="grid gap-4 sm:grid-cols-3">
             <Input
               label={t('newInvestment.depositTotal')}
@@ -339,9 +337,7 @@ export function NewInvestment() {
         </Card>
 
         <Card className="space-y-4 p-5">
-          <h2 className="text-sm font-medium text-text-muted">
-            {t('newInvestment.purchaseSection')}
-          </h2>
+          <h2 className="section-label">{t('newInvestment.purchaseSection')}</h2>
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="space-y-2">
               <Input
@@ -385,9 +381,7 @@ export function NewInvestment() {
         </Card>
 
         <Card className="space-y-4 p-5">
-          <h2 className="text-sm font-medium text-text-muted">
-            {t('newInvestment.residualSection')}
-          </h2>
+          <h2 className="section-label">{t('newInvestment.residualSection')}</h2>
           <p className="text-xs text-text-muted">
             {t('newInvestment.currentResidual', {
               amount: formatCurrency(residualBefore, language),
@@ -433,20 +427,20 @@ export function NewInvestment() {
           </div>
 
           {hasNegativeAvailableMode ? (
-            <p role="alert" className="text-sm text-negative">
+            <p role="alert" className="rounded-md bg-negative-soft px-3 py-2 text-sm text-negative">
               {tErrors('residualNegativeNotAllowed')} {t('newInvestment.negativeResidualHint')}
             </p>
           ) : null}
 
           {commissionFromResidual ? (
-            <div className="rounded-md border border-border bg-surface p-3">
-              <p className="text-xs font-medium">{t('newInvestment.breakdownTitle')}</p>
+            <div className="rounded-md border border-border bg-surface-strong p-3">
+              <p className="section-label">{t('newInvestment.breakdownTitle')}</p>
               <dl className="mt-2 grid gap-2 text-xs sm:grid-cols-3">
                 <div>
                   <dt className="text-text-muted">
                     {t('newInvestment.breakdownPurchaseRemainder')}
                   </dt>
-                  <dd className="font-semibold tabular-nums">
+                  <dd className="font-semibold num">
                     {formatCurrency(purchaseRemainder, language)}
                   </dd>
                 </div>
@@ -454,7 +448,7 @@ export function NewInvestment() {
                   <dt className="text-text-muted">
                     {t('newInvestment.breakdownResidualAfterCommission')}
                   </dt>
-                  <dd className="font-semibold tabular-nums">
+                  <dd className="font-semibold num">
                     {formatCurrency(residualAfterCommission, language)}
                   </dd>
                 </div>
@@ -464,9 +458,7 @@ export function NewInvestment() {
                   </dt>
                   <dd
                     className={
-                      residualValue < 0
-                        ? 'font-semibold tabular-nums text-negative'
-                        : 'font-semibold tabular-nums'
+                      residualValue < 0 ? 'font-semibold num text-negative' : 'font-semibold num'
                     }
                   >
                     {formatCurrency(residualValue, language)}
@@ -486,9 +478,7 @@ export function NewInvestment() {
         </Card>
 
         <Card className="space-y-4 p-5">
-          <h2 className="text-sm font-medium text-text-muted">
-            {t('newInvestment.detailsSection')}
-          </h2>
+          <h2 className="section-label">{t('newInvestment.detailsSection')}</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <Input
               label={t('newInvestment.date')}
@@ -520,7 +510,7 @@ export function NewInvestment() {
         ) : null}
 
         {error ? (
-          <p role="alert" className="text-sm text-negative">
+          <p role="alert" className="rounded-md bg-negative-soft px-3 py-2 text-sm text-negative">
             {error}
           </p>
         ) : null}
