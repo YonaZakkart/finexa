@@ -149,8 +149,8 @@ export function Onboarding() {
     switch (currentStep) {
       case 'welcome':
         return (
-          <Card className="p-8 text-center space-y-6" aria-labelledby="welcome-title">
-            <h2 id="welcome-title" className="text-2xl font-semibold">
+          <Card className="space-y-5 px-6 py-10 text-center" aria-labelledby="welcome-title">
+            <h2 id="welcome-title" className="text-2xl font-semibold tracking-[-0.02em]">
               {t('welcomeTitle')}
             </h2>
             <p className="text-text-muted">{t('welcomeText')}</p>
@@ -158,8 +158,8 @@ export function Onboarding() {
         );
       case 'profile':
         return (
-          <Card className="p-5 space-y-4" aria-labelledby="profile-title">
-            <h2 id="profile-title" className="text-lg font-semibold">
+          <Card className="space-y-4 p-5 sm:p-6" aria-labelledby="profile-title">
+            <h2 id="profile-title" className="text-lg font-semibold tracking-[-0.01em]">
               {t('yourName')}
             </h2>
             <Input
@@ -172,8 +172,8 @@ export function Onboarding() {
         );
       case 'employment':
         return (
-          <Card className="p-5 space-y-4" aria-labelledby="employment-title">
-            <h2 id="employment-title" className="text-lg font-semibold">
+          <Card className="space-y-4 p-5 sm:p-6" aria-labelledby="employment-title">
+            <h2 id="employment-title" className="text-lg font-semibold tracking-[-0.01em]">
               {t('employmentStatus')}
             </h2>
             <Select
@@ -191,8 +191,8 @@ export function Onboarding() {
         );
       case 'salary':
         return (
-          <Card className="p-5 space-y-4" aria-labelledby="salary-title">
-            <h2 id="salary-title" className="text-lg font-semibold">
+          <Card className="space-y-4 p-5 sm:p-6" aria-labelledby="salary-title">
+            <h2 id="salary-title" className="text-lg font-semibold tracking-[-0.01em]">
               {t('salary')}
             </h2>
             <Input
@@ -226,8 +226,8 @@ export function Onboarding() {
         );
       case 'balance':
         return (
-          <Card className="p-5 space-y-4" aria-labelledby="balance-title">
-            <h2 id="balance-title" className="text-lg font-semibold">
+          <Card className="space-y-4 p-5 sm:p-6" aria-labelledby="balance-title">
+            <h2 id="balance-title" className="text-lg font-semibold tracking-[-0.01em]">
               {t('initialBalance')}
             </h2>
             <Input
@@ -283,9 +283,9 @@ export function Onboarding() {
         );
       case 'debts':
         return (
-          <Card className="p-5 space-y-4" aria-labelledby="debts-title">
+          <Card className="space-y-4 p-5 sm:p-6" aria-labelledby="debts-title">
             <header className="flex items-center justify-between">
-              <h2 id="debts-title" className="text-lg font-semibold">
+              <h2 id="debts-title" className="text-lg font-semibold tracking-[-0.01em]">
                 {t('yourDebts')}
               </h2>
               <Button
@@ -357,9 +357,9 @@ export function Onboarding() {
         );
       case 'complete':
         return (
-          <Card className="p-8 text-center space-y-4" aria-labelledby="complete-title">
-            <CheckCircle2 className="mx-auto size-12 text-positive" />
-            <h2 id="complete-title" className="text-2xl font-semibold">
+          <Card className="space-y-4 px-6 py-10 text-center" aria-labelledby="complete-title">
+            <CheckCircle2 aria-hidden="true" className="mx-auto size-10 text-positive" />
+            <h2 id="complete-title" className="text-2xl font-semibold tracking-[-0.02em]">
               {t('allSet')}
             </h2>
             <p className="text-text-muted">{t('completeText')}</p>
@@ -369,9 +369,11 @@ export function Onboarding() {
   };
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-5 p-6 pb-24">
+    <main className="mx-auto flex min-h-dvh w-full max-w-xl flex-col gap-5 px-4 pt-6 pb-24 sm:px-6 sm:pt-12">
       <header className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold">{tCommon('appName')}</h1>
+        <h1 className="text-base font-semibold tracking-[0.01em] text-accent">
+          {tCommon('appName')}
+        </h1>
         <Button
           variant="ghost"
           size="sm"
@@ -379,35 +381,40 @@ export function Onboarding() {
           aria-label={t('skip')}
           isLoading={pendingAction === 'skip'}
         >
-          <SkipForward aria-hidden="true" className="size-5" />
+          <SkipForward aria-hidden="true" className="size-4" />
           {t('skip')}
         </Button>
       </header>
 
-      <div
-        className="flex items-center gap-1 mb-4"
-        role="progressbar"
-        aria-valuenow={safeStepIndex + 1}
-        aria-valuemin={1}
-        aria-valuemax={steps.length}
-        aria-label={t('progress')}
-      >
-        {steps.map((step, index) => (
-          <div
-            key={step}
-            className="flex-1 h-1.5 rounded-full transition-colors"
-            style={{
-              backgroundColor:
-                index <= safeStepIndex ? 'var(--color-accent)' : 'var(--color-border)',
-            }}
-          />
-        ))}
+      <div className="flex items-center gap-3">
+        <div
+          className="flex flex-1 items-center gap-1"
+          role="progressbar"
+          aria-valuenow={safeStepIndex + 1}
+          aria-valuemin={1}
+          aria-valuemax={steps.length}
+          aria-label={t('progress')}
+        >
+          {steps.map((step, index) => (
+            <div
+              key={step}
+              className="h-0.5 flex-1 rounded-full transition-colors duration-200"
+              style={{
+                backgroundColor:
+                  index <= safeStepIndex ? 'var(--color-accent)' : 'var(--color-border)',
+              }}
+            />
+          ))}
+        </div>
+        <span aria-hidden="true" className="num shrink-0 text-xs text-text-muted">
+          {safeStepIndex + 1} / {steps.length}
+        </span>
       </div>
 
       {renderStep()}
 
       {error ? (
-        <p role="alert" className="text-sm text-negative">
+        <p role="alert" className="rounded-md bg-negative-soft px-3 py-2 text-sm text-negative">
           {error}
         </p>
       ) : null}

@@ -75,16 +75,14 @@ export function InvestmentHistory() {
         </div>
         <dl className="grid grid-cols-2 gap-4 border-t border-border pt-4">
           <div>
-            <dt className="text-[11px] font-medium text-text-muted">{t('history.totalDeposit')}</dt>
-            <dd className="mt-1 text-lg font-semibold tabular-nums text-negative">
+            <dt className="text-xs font-medium text-text-muted">{t('history.totalDeposit')}</dt>
+            <dd className="num mt-1 text-lg font-semibold text-negative">
               {formatCurrency(totals.deposit, language)}
             </dd>
           </div>
           <div>
-            <dt className="text-[11px] font-medium text-text-muted">
-              {t('history.totalPurchase')}
-            </dt>
-            <dd className="mt-1 text-lg font-semibold tabular-nums text-positive">
+            <dt className="text-xs font-medium text-text-muted">{t('history.totalPurchase')}</dt>
+            <dd className="num mt-1 text-lg font-semibold text-positive">
               {formatCurrency(totals.purchase, language)}
             </dd>
           </div>
@@ -95,9 +93,9 @@ export function InvestmentHistory() {
         <EmptyState title={t('history.empty')} description={t('history.emptyHint')} />
       ) : (
         <Card className="p-5">
-          <ul className="space-y-3">
+          <ul className="divide-y divide-border">
             {rows.map((investment) => (
-              <li key={investment.id} className="rounded-md border border-border bg-surface p-3">
+              <li key={investment.id} className="py-3">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="font-medium">{portfolioName(investment.portfolioId)}</p>
@@ -105,24 +103,20 @@ export function InvestmentHistory() {
                       {formatDate(investment.date, language)}
                     </p>
                   </div>
-                  <p className="text-sm font-semibold tabular-nums">
+                  <p className="num text-sm font-semibold">
                     {formatCurrency(investment.purchaseAmount, language)}
                   </p>
                 </div>
-                <dl className="mt-3 grid grid-cols-2 gap-2 border-t border-border pt-2">
+                <dl className="mt-2 grid grid-cols-2 gap-2">
                   <div>
-                    <dt className="text-[11px] font-medium text-text-muted">
-                      {t('history.deposit')}
-                    </dt>
-                    <dd className="text-xs font-semibold tabular-nums text-negative">
+                    <dt className="text-xs font-medium text-text-muted">{t('history.deposit')}</dt>
+                    <dd className="num text-xs font-semibold text-negative">
                       {formatCurrency(investment.depositTotal, language)}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[11px] font-medium text-text-muted">
-                      {t('history.purchase')}
-                    </dt>
-                    <dd className="text-xs font-semibold tabular-nums text-positive">
+                    <dt className="text-xs font-medium text-text-muted">{t('history.purchase')}</dt>
+                    <dd className="num text-xs font-semibold text-positive">
                       {formatCurrency(investment.purchaseAmount, language)}
                     </dd>
                   </div>

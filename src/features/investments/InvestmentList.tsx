@@ -21,7 +21,7 @@ export function InvestmentList({ investments, language, onDelete, onEdit }: Inve
     <Card className="p-5" aria-labelledby="investment-list-title">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 id="investment-list-title" className="text-sm font-medium text-text-muted">
+          <h2 id="investment-list-title" className="section-label">
             {t('detail.investments')}
           </h2>
           <p className="mt-1 text-xs text-text-muted">{t('detail.investmentsHint')}</p>
@@ -37,7 +37,7 @@ export function InvestmentList({ investments, language, onDelete, onEdit }: Inve
           <p className="mt-1 text-sm text-text-muted">{t('detail.noInvestmentsHint')}</p>
         </div>
       ) : (
-        <ul className="mt-4 space-y-3">
+        <ul className="mt-2 divide-y divide-border">
           {investments.map((investment) => {
             const commissions = roundMoney(
               investment.bankCommission +
@@ -46,10 +46,12 @@ export function InvestmentList({ investments, language, onDelete, onEdit }: Inve
             );
 
             return (
-              <li key={investment.id} className="rounded-md border border-border bg-surface p-3">
+              <li key={investment.id} className="py-3">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="text-sm font-medium">{formatDate(investment.date, language)}</p>
+                    <p className="num text-sm font-medium">
+                      {formatDate(investment.date, language)}
+                    </p>
                     <p className="mt-1 text-xs text-text-muted">
                       {t('detail.mode')}:{' '}
                       {t(
@@ -60,31 +62,29 @@ export function InvestmentList({ investments, language, onDelete, onEdit }: Inve
                     </p>
                   </div>
                   <div className="shrink-0 text-right">
-                    <p className="text-[11px] font-medium text-text-muted">
-                      {t('detail.purchase')}
-                    </p>
-                    <p className="text-sm font-semibold tabular-nums">
+                    <p className="text-xs font-medium text-text-muted">{t('detail.purchase')}</p>
+                    <p className="num text-sm font-semibold">
                       {formatCurrency(investment.purchaseAmount, language)}
                     </p>
                   </div>
                 </div>
 
-                <dl className="mt-3 grid grid-cols-2 gap-2 border-t border-border pt-2">
+                <dl className="mt-2 grid grid-cols-2 gap-2">
                   <div>
-                    <dt className="text-[11px] font-medium text-text-muted">
+                    <dt className="text-xs font-medium text-text-muted">
                       {t('detail.operationCommissions')}
                     </dt>
-                    <dd className="text-xs font-semibold tabular-nums text-negative">
+                    <dd className="num text-xs font-semibold text-negative">
                       {formatCurrency(commissions, language)}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[11px] font-medium text-text-muted">
+                    <dt className="text-xs font-medium text-text-muted">
                       {t('detail.operationResidual')}
                     </dt>
                     <dd
                       className={cn(
-                        'text-xs font-semibold tabular-nums',
+                        'num text-xs font-semibold',
                         investment.residualDelta < 0 ? 'text-negative' : 'text-text-muted'
                       )}
                     >
@@ -95,7 +95,7 @@ export function InvestmentList({ investments, language, onDelete, onEdit }: Inve
                 {investment.transactionId ? (
                   <p className="mt-2 text-xs text-text-muted">
                     {t('detail.balanceOutflow')}:{' '}
-                    <span className="font-semibold tabular-nums text-negative">
+                    <span className="num font-semibold text-negative">
                       {formatCurrency(investment.depositTotal, language)}
                     </span>
                   </p>
@@ -106,7 +106,7 @@ export function InvestmentList({ investments, language, onDelete, onEdit }: Inve
                       role="menuitem"
                       type="button"
                       onClick={() => onEdit?.(investment)}
-                      className="flex min-h-11 w-full items-center rounded-md px-3 text-sm hover:bg-surface"
+                      className="flex min-h-11 w-full items-center rounded-md px-3 text-sm hover:bg-surface-hover"
                     >
                       {t('detail.edit')}
                     </button>
@@ -114,7 +114,7 @@ export function InvestmentList({ investments, language, onDelete, onEdit }: Inve
                       role="menuitem"
                       type="button"
                       onClick={() => onDelete?.(investment)}
-                      className="flex min-h-11 w-full items-center rounded-md px-3 text-sm text-negative hover:bg-surface"
+                      className="flex min-h-11 w-full items-center rounded-md px-3 text-sm text-negative hover:bg-surface-hover"
                     >
                       {t('detail.delete')}
                     </button>
