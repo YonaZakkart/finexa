@@ -1,7 +1,7 @@
-import { ArrowLeft } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
+import { Page, PageHeader } from '@/components/layout/Page';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
@@ -32,18 +32,12 @@ function ExpenseNotFound() {
   const navigate = useNavigate();
 
   return (
-    <main className="mx-auto flex min-h-full w-full max-w-3xl flex-col gap-5 p-6">
-      <header className="flex items-center gap-3">
-        <button
-          type="button"
-          onClick={() => navigate('/history')}
-          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-text-muted transition-colors hover:bg-surface hover:text-text"
-          aria-label={tCommon('back')}
-        >
-          <ArrowLeft aria-hidden="true" className="size-5" />
-        </button>
-        <h1 className="text-2xl font-semibold tracking-tight">{t('editTitle')}</h1>
-      </header>
+    <Page width="narrow">
+      <PageHeader
+        title={t('editTitle')}
+        backLabel={tCommon('back')}
+        onBack={() => navigate('/history')}
+      />
       <Card className="p-5 text-center">
         <p className="text-sm font-medium">{t('notFound')}</p>
         <p className="mt-1 text-sm text-text-muted">{t('notFoundHint')}</p>
@@ -51,7 +45,7 @@ function ExpenseNotFound() {
           {t('backToHistory')}
         </Button>
       </Card>
-    </main>
+    </Page>
   );
 }
 
@@ -211,18 +205,12 @@ function EditExpenseForm({ expense }: { expense: Transaction }) {
   };
 
   return (
-    <main className="mx-auto flex min-h-full w-full max-w-3xl flex-col gap-5 p-6">
-      <header className="flex items-center gap-3">
-        <button
-          type="button"
-          onClick={() => navigate('/history')}
-          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-text-muted transition-colors hover:bg-surface hover:text-text"
-          aria-label={tCommon('back')}
-        >
-          <ArrowLeft aria-hidden="true" className="size-5" />
-        </button>
-        <h1 className="text-2xl font-semibold tracking-tight">{t('editTitle')}</h1>
-      </header>
+    <Page width="narrow">
+      <PageHeader
+        title={t('editTitle')}
+        backLabel={tCommon('back')}
+        onBack={() => navigate('/history')}
+      />
 
       <Card className="p-5">
         <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -314,7 +302,7 @@ function EditExpenseForm({ expense }: { expense: Transaction }) {
           onConfirm={handleImpactConfirm}
         />
       ) : null}
-    </main>
+    </Page>
   );
 }
 

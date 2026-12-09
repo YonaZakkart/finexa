@@ -1,7 +1,7 @@
-import { ArrowLeft } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+import { Page, PageHeader } from '@/components/layout/Page';
 import { Card } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Input } from '@/components/ui/Input';
@@ -44,21 +44,13 @@ export function InvestmentHistory() {
     portfolios.find((portfolio) => portfolio.id === id)?.name ?? t('detail.notFound');
 
   return (
-    <main className="mx-auto flex min-h-full w-full max-w-3xl flex-col gap-5 p-6">
-      <header className="flex items-start gap-3">
-        <button
-          type="button"
-          onClick={() => navigate('/investments')}
-          className="mt-0.5 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md text-text-muted transition-colors hover:bg-surface hover:text-text"
-          aria-label={tCommon('back')}
-        >
-          <ArrowLeft aria-hidden="true" className="size-5" />
-        </button>
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">{t('history.title')}</h1>
-          <p className="mt-1 text-sm text-text-muted">{t('history.subtitle')}</p>
-        </div>
-      </header>
+    <Page>
+      <PageHeader
+        title={t('history.title')}
+        description={t('history.subtitle')}
+        backLabel={tCommon('back')}
+        onBack={() => navigate('/investments')}
+      />
 
       <Card className="space-y-4 p-5">
         <div className="grid gap-4 sm:grid-cols-2">
@@ -140,6 +132,6 @@ export function InvestmentHistory() {
           </ul>
         </Card>
       )}
-    </main>
+    </Page>
   );
 }

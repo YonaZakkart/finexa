@@ -1,7 +1,8 @@
-import { ArrowLeft, Briefcase, PlusCircle, Wallet } from 'lucide-react';
+import { Briefcase, PlusCircle, Wallet } from 'lucide-react';
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Page, PageHeader } from '@/components/layout/Page';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { DeleteBalanceDialog } from '@/components/ui/DeleteBalanceDialog';
@@ -58,18 +59,12 @@ export function PortfolioDetail() {
 
   if (!portfolio) {
     return (
-      <main className="mx-auto flex min-h-full w-full max-w-3xl flex-col gap-5 p-6">
-        <header className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => navigate('/investments')}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-text-muted transition-colors hover:bg-surface hover:text-text"
-            aria-label={tCommon('back')}
-          >
-            <ArrowLeft aria-hidden="true" className="size-5" />
-          </button>
-          <h1 className="text-2xl font-semibold tracking-tight">{t('title')}</h1>
-        </header>
+      <Page width="wide">
+        <PageHeader
+          title={t('title')}
+          backLabel={tCommon('back')}
+          onBack={() => navigate('/investments')}
+        />
         <EmptyState
           icon={<Briefcase aria-hidden="true" className="size-8" />}
           title={t('detail.notFound')}
@@ -80,7 +75,7 @@ export function PortfolioDetail() {
             </Button>
           }
         />
-      </main>
+      </Page>
     );
   }
 
@@ -91,23 +86,17 @@ export function PortfolioDetail() {
   );
 
   return (
-    <main className="mx-auto flex min-h-full w-full max-w-3xl flex-col gap-5 p-6">
-      <header className="flex items-start gap-3">
-        <button
-          type="button"
-          onClick={() => navigate('/investments')}
-          className="mt-0.5 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md text-text-muted transition-colors hover:bg-surface hover:text-text"
-          aria-label={tCommon('back')}
-        >
-          <ArrowLeft aria-hidden="true" className="size-5" />
-        </button>
-        <div className="min-w-0">
-          <h1 className="truncate text-2xl font-semibold tracking-tight">{portfolio.name}</h1>
-          <p className="mt-1 text-xs text-text-muted">
+    <Page width="wide">
+      <PageHeader
+        title={portfolio.name}
+        description={
+          <>
             {t(`types.${portfolio.type}`)} · {portfolio.broker}
-          </p>
-        </div>
-      </header>
+          </>
+        }
+        backLabel={tCommon('back')}
+        onBack={() => navigate('/investments')}
+      />
 
       {investmentCreated || investmentUpdated ? (
         <p role="status" className="text-sm font-medium text-positive">
@@ -180,6 +169,6 @@ export function PortfolioDetail() {
           }}
         />
       ) : null}
-    </main>
+    </Page>
   );
 }

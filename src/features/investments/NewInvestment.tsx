@@ -1,7 +1,8 @@
-import { ArrowLeft, Briefcase } from 'lucide-react';
+import { Briefcase } from 'lucide-react';
 import { type FormEvent, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
+import { Page, PageHeader } from '@/components/layout/Page';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -163,20 +164,12 @@ export function NewInvestment() {
 
   if (!portfolio || (investmentId && !existing)) {
     return (
-      <main className="mx-auto flex min-h-full w-full max-w-3xl flex-col gap-5 p-6">
-        <header className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => navigate('/investments')}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-text-muted transition-colors hover:bg-surface hover:text-text"
-            aria-label={tCommon('back')}
-          >
-            <ArrowLeft aria-hidden="true" className="size-5" />
-          </button>
-          <h1 className="text-2xl font-semibold tracking-tight">
-            {t(isEditing ? 'newInvestment.editTitle' : 'newInvestment.title')}
-          </h1>
-        </header>
+      <Page width="narrow">
+        <PageHeader
+          title={t(isEditing ? 'newInvestment.editTitle' : 'newInvestment.title')}
+          backLabel={tCommon('back')}
+          onBack={() => navigate('/investments')}
+        />
         <EmptyState
           icon={<Briefcase aria-hidden="true" className="size-8" />}
           title={t('detail.notFound')}
@@ -187,7 +180,7 @@ export function NewInvestment() {
             </Button>
           }
         />
-      </main>
+      </Page>
     );
   }
 
@@ -281,25 +274,17 @@ export function NewInvestment() {
   };
 
   return (
-    <main className="mx-auto flex min-h-full w-full max-w-3xl flex-col gap-5 p-6">
-      <header className="flex items-start gap-3">
-        <button
-          type="button"
-          onClick={() => navigate(`/investments/${portfolio.id}`)}
-          className="mt-0.5 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md text-text-muted transition-colors hover:bg-surface hover:text-text"
-          aria-label={tCommon('back')}
-        >
-          <ArrowLeft aria-hidden="true" className="size-5" />
-        </button>
-        <div className="min-w-0">
-          <h1 className="text-2xl font-semibold tracking-tight">
-            {t(isEditing ? 'newInvestment.editTitle' : 'newInvestment.title')}
-          </h1>
-          <p className="mt-1 text-xs text-text-muted">
+    <Page width="narrow">
+      <PageHeader
+        title={t(isEditing ? 'newInvestment.editTitle' : 'newInvestment.title')}
+        description={
+          <>
             {portfolio.name} · {t(`types.${portfolio.type}`)} · {portfolio.broker}
-          </p>
-        </div>
-      </header>
+          </>
+        }
+        backLabel={tCommon('back')}
+        onBack={() => navigate(`/investments/${portfolio.id}`)}
+      />
 
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
         <Card className="space-y-4 p-5">
@@ -555,6 +540,6 @@ export function NewInvestment() {
           </Button>
         </div>
       </form>
-    </main>
+    </Page>
   );
 }

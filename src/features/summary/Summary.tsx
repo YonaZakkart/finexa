@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
+import { Page, PageHeader } from '@/components/layout/Page';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Skeleton } from '@/components/ui/Skeleton';
@@ -36,10 +37,8 @@ export function Summary() {
   );
 
   return (
-    <main className="mx-auto flex min-h-full w-full max-w-3xl flex-col gap-5 p-6">
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight">{t('title')}</h1>
-      </header>
+    <Page>
+      <PageHeader title={t('title')} />
 
       <DailySummaryCard expenses={todayExpenses} language={language} />
 
@@ -76,6 +75,6 @@ export function Summary() {
           <DailyChart expenses={todayExpenses} language={language} />
         )}
       </Suspense>
-    </main>
+    </Page>
   );
 }
