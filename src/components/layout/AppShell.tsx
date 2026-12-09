@@ -101,29 +101,26 @@ function TopNav({
   const location = useLocation();
 
   return (
-    <header className="z-40 glass-card glass-card--strong border-b border-border px-3 py-2 sm:px-6">
-      <nav
-        className="mx-auto flex max-w-5xl items-center gap-2"
-        aria-label={tCommon('mainNavigation')}
-      >
+    <header className="z-30 shrink-0 border-b border-border bg-bg px-2 sm:px-4 lg:px-8">
+      <nav className="flex h-14 items-center gap-2" aria-label={tCommon('mainNavigation')}>
         <button
           ref={menuButtonRef}
           type="button"
           onClick={onOpenSidebar}
-          className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md text-text-muted transition-colors hover:bg-surface hover:text-text lg:hidden"
+          className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md text-text-muted transition-colors hover:bg-surface-hover hover:text-text lg:hidden"
           aria-label={tCommon('openMenu')}
           aria-expanded={sidebarOpen}
         >
           <Menu aria-hidden="true" className="size-5" />
         </button>
-        <div className="flex min-w-0 items-center gap-1">
+        <div className="flex min-w-0 items-center gap-0.5 lg:rounded-md lg:border lg:border-border lg:bg-surface lg:p-0.5">
           {MODULE_NAV.map((module) => {
             const isActive = isModuleActive(module.id, location.pathname);
             const className = cn(
-              'shrink-0 min-h-11 items-center justify-center whitespace-nowrap rounded-md px-2 py-1.5 text-xs font-medium transition-colors sm:px-3 sm:text-sm',
+              'min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-[0.3125rem] px-2 text-[0.9375rem] font-semibold transition-colors duration-150 lg:min-h-10 lg:px-3.5 lg:text-sm lg:font-medium',
               isActive
-                ? 'inline-flex text-accent bg-surface'
-                : 'hidden text-text-muted hover:text-text hover:bg-surface lg:inline-flex',
+                ? 'inline-flex text-text lg:bg-surface-hover lg:shadow-[inset_0_0_0_1px_var(--color-border-strong)]'
+                : 'hidden text-text-muted hover:text-text lg:inline-flex',
               module.placeholder && 'opacity-50 cursor-not-allowed'
             );
 
@@ -189,15 +186,15 @@ function SidebarContent({
     <>
       <div
         className={cn(
-          'flex items-center border-b border-border',
-          collapsed ? 'p-2 lg:justify-center' : 'justify-between p-4'
+          'flex h-14 shrink-0 items-center border-b border-border',
+          collapsed ? 'px-2 lg:justify-center' : 'justify-between pr-2 pl-4'
         )}
       >
         {collapsed ? (
           <button
             type="button"
             onClick={onToggleCollapse}
-            className="hidden min-h-11 min-w-11 items-center justify-center rounded-md hover:bg-surface lg:inline-flex"
+            className="hidden min-h-11 min-w-11 items-center justify-center rounded-md transition-colors hover:bg-surface-hover lg:inline-flex"
             aria-label={tCommon('expandSidebar')}
             aria-expanded={false}
           >
@@ -210,7 +207,7 @@ function SidebarContent({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md hover:bg-surface lg:hidden"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md transition-colors hover:bg-surface-hover lg:hidden"
             aria-label={tCommon('closeMenu')}
           >
             <ChevronLeft aria-hidden="true" className="size-5" />
@@ -220,7 +217,7 @@ function SidebarContent({
           <button
             type="button"
             onClick={onToggleCollapse}
-            className="hidden min-h-11 min-w-11 items-center justify-center rounded-md text-text-muted hover:bg-surface hover:text-text lg:inline-flex"
+            className="hidden min-h-11 min-w-11 items-center justify-center rounded-md text-text-muted transition-colors hover:bg-surface-hover hover:text-text lg:inline-flex"
             aria-label={tCommon('collapseSidebar')}
             aria-expanded
           >
@@ -230,17 +227,15 @@ function SidebarContent({
       </div>
       {showModules ? (
         <div className="border-b border-border p-3">
-          <p className="px-3 pb-2 text-xs font-medium uppercase tracking-wide text-text-muted">
-            {tCommon('modules')}
-          </p>
+          <p className="section-label px-3 pb-2">{tCommon('modules')}</p>
           <div className="space-y-1">
             {MODULE_NAV.map((module) => {
               const isActive = isModuleActive(module.id, location.pathname);
               const className = cn(
-                'flex min-h-11 w-full items-center rounded-md px-3 py-2.5 text-sm font-medium transition-colors',
+                'relative flex min-h-11 w-full items-center rounded-md px-3 py-2.5 text-sm font-medium transition-colors duration-150',
                 isActive
-                  ? 'text-accent bg-surface'
-                  : 'text-text-muted hover:text-text hover:bg-surface',
+                  ? 'bg-accent-soft text-accent before:absolute before:inset-y-2.5 before:left-0 before:w-0.5 before:rounded-full before:bg-accent'
+                  : 'text-text-muted hover:bg-surface-hover hover:text-text',
                 module.placeholder && 'opacity-50 cursor-not-allowed'
               );
 
@@ -279,7 +274,10 @@ function SidebarContent({
           </div>
         </div>
       ) : null}
-      <nav className="flex-1 overflow-y-auto p-3" aria-label={tCommon('viewsNavigation')}>
+      <nav
+        className="flex-1 space-y-0.5 overflow-y-auto p-3"
+        aria-label={tCommon('viewsNavigation')}
+      >
         {navItems.map((item) => {
           const isActive = item.exact
             ? location.pathname === item.path
@@ -295,14 +293,14 @@ function SidebarContent({
               aria-label={t(item.label)}
               aria-current={isActive ? 'page' : undefined}
               className={cn(
-                'flex min-h-11 items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors',
+                'relative flex min-h-11 items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors duration-150',
                 collapsed && 'lg:justify-center lg:px-2',
                 isActive
-                  ? 'text-accent bg-surface'
-                  : 'text-text-muted hover:text-text hover:bg-surface'
+                  ? 'bg-accent-soft text-accent before:absolute before:inset-y-2.5 before:left-0 before:w-0.5 before:rounded-full before:bg-accent'
+                  : 'text-text-muted hover:bg-surface-hover hover:text-text'
               )}
             >
-              <item.icon aria-hidden="true" className="size-5 shrink-0" />
+              <item.icon aria-hidden="true" className="size-[1.125rem] shrink-0" />
               <span className={cn(collapsed && 'lg:hidden')}>{t(item.label)}</span>
             </NavLink>
           );
@@ -327,8 +325,8 @@ function DesktopSidebar({
   return (
     <aside
       className={cn(
-        'hidden shrink-0 flex-col overflow-hidden border-r border-border glass-card glass-card--strong transition-[width] duration-200 ease-out lg:flex',
-        collapsed ? 'w-16' : 'w-64'
+        'hidden h-dvh shrink-0 flex-col overflow-hidden border-r border-border bg-bg-elevated transition-[width] duration-200 ease-out lg:flex',
+        collapsed ? 'w-16' : 'w-60'
       )}
       aria-label={t('sideNavigation')}
     >
@@ -354,7 +352,7 @@ function MobileSidebar({ open, onClose }: { open: boolean; onClose: () => void }
   return (
     <>
       <div
-        className="fixed inset-0 z-40 bg-black/50 lg:hidden"
+        className="fixed inset-0 z-40 bg-black/70 lg:hidden"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -378,10 +376,10 @@ function BottomNav() {
 
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-40 glass-card glass-card--strong border-t border-border bg-bg-elevated pb-[env(safe-area-inset-bottom)] lg:hidden"
+      className="fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-bg-elevated pb-[env(safe-area-inset-bottom)] lg:hidden"
       aria-label={tCommon('bottomNavigation')}
     >
-      <div className="flex items-center justify-around h-14">
+      <div className="flex h-14 items-stretch justify-around">
         {MAIN_NAV.map((item) => {
           const isActive = item.exact
             ? location.pathname === item.path
@@ -395,8 +393,10 @@ function BottomNav() {
               onFocus={() => preloadRoute(item.path)}
               className={({ isActive: active }) =>
                 cn(
-                  'flex flex-col items-center gap-1 px-2 py-1.5 min-w-[72px] min-h-[44px] transition-colors',
-                  active ? 'text-accent' : 'text-text-muted'
+                  'relative flex min-h-[44px] min-w-[72px] flex-col items-center justify-center gap-1 px-2 py-1.5 transition-colors duration-150',
+                  active
+                    ? 'text-accent before:absolute before:inset-x-5 before:top-0 before:h-0.5 before:rounded-full before:bg-accent'
+                    : 'text-text-muted hover:text-text'
                 )
               }
               aria-current={isActive ? 'page' : undefined}
@@ -415,8 +415,8 @@ function Footer() {
   const { t } = useTranslation('common');
 
   return (
-    <footer className="glass-card border-t border-border px-4 py-3" role="contentinfo">
-      <p className="text-center text-xs text-text-muted">
+    <footer className="px-4 py-6" role="contentinfo">
+      <p className="num text-center text-xs text-text-muted">
         {t('version')} {__APP_VERSION__}
       </p>
     </footer>
@@ -475,25 +475,25 @@ export function AppShell() {
   }, [sidebarOpen]);
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="flex h-dvh overflow-hidden">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 z-50 inline-flex min-h-11 items-center px-4 py-2 bg-accent text-text-inverse rounded-md"
       >
         {t('skipToContent')}
       </a>
-      <TopNav
-        onOpenSidebar={() => setSidebarOpen(true)}
-        sidebarOpen={sidebarOpen}
-        menuButtonRef={menuButtonRef}
+      <DesktopSidebar
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={() => setSidebarCollapsed((value) => !value)}
       />
-      <OfflineIndicator />
-      <PwaUpdatePrompt />
-      <div className="flex min-h-0 flex-1 overflow-hidden">
-        <DesktopSidebar
-          collapsed={sidebarCollapsed}
-          onToggleCollapse={() => setSidebarCollapsed((value) => !value)}
+      <div className="flex min-w-0 flex-1 flex-col">
+        <TopNav
+          onOpenSidebar={() => setSidebarOpen(true)}
+          sidebarOpen={sidebarOpen}
+          menuButtonRef={menuButtonRef}
         />
+        <OfflineIndicator />
+        <PwaUpdatePrompt />
         <div
           id="main-content"
           tabIndex={-1}

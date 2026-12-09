@@ -1,7 +1,8 @@
-import { ArrowLeft, Briefcase } from 'lucide-react';
+import { Briefcase } from 'lucide-react';
 import { type FormEvent, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
+import { Page, PageHeader } from '@/components/layout/Page';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -163,20 +164,12 @@ export function NewInvestment() {
 
   if (!portfolio || (investmentId && !existing)) {
     return (
-      <main className="mx-auto flex min-h-full w-full max-w-3xl flex-col gap-5 p-6">
-        <header className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => navigate('/investments')}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-text-muted transition-colors hover:bg-surface hover:text-text"
-            aria-label={tCommon('back')}
-          >
-            <ArrowLeft aria-hidden="true" className="size-5" />
-          </button>
-          <h1 className="text-2xl font-semibold tracking-tight">
-            {t(isEditing ? 'newInvestment.editTitle' : 'newInvestment.title')}
-          </h1>
-        </header>
+      <Page width="narrow">
+        <PageHeader
+          title={t(isEditing ? 'newInvestment.editTitle' : 'newInvestment.title')}
+          backLabel={tCommon('back')}
+          onBack={() => navigate('/investments')}
+        />
         <EmptyState
           icon={<Briefcase aria-hidden="true" className="size-8" />}
           title={t('detail.notFound')}
@@ -187,7 +180,7 @@ export function NewInvestment() {
             </Button>
           }
         />
-      </main>
+      </Page>
     );
   }
 
@@ -281,31 +274,21 @@ export function NewInvestment() {
   };
 
   return (
-    <main className="mx-auto flex min-h-full w-full max-w-3xl flex-col gap-5 p-6">
-      <header className="flex items-start gap-3">
-        <button
-          type="button"
-          onClick={() => navigate(`/investments/${portfolio.id}`)}
-          className="mt-0.5 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md text-text-muted transition-colors hover:bg-surface hover:text-text"
-          aria-label={tCommon('back')}
-        >
-          <ArrowLeft aria-hidden="true" className="size-5" />
-        </button>
-        <div className="min-w-0">
-          <h1 className="text-2xl font-semibold tracking-tight">
-            {t(isEditing ? 'newInvestment.editTitle' : 'newInvestment.title')}
-          </h1>
-          <p className="mt-1 text-xs text-text-muted">
+    <Page width="narrow">
+      <PageHeader
+        title={t(isEditing ? 'newInvestment.editTitle' : 'newInvestment.title')}
+        description={
+          <>
             {portfolio.name} · {t(`types.${portfolio.type}`)} · {portfolio.broker}
-          </p>
-        </div>
-      </header>
+          </>
+        }
+        backLabel={tCommon('back')}
+        onBack={() => navigate(`/investments/${portfolio.id}`)}
+      />
 
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
         <Card className="space-y-4 p-5">
-          <h2 className="text-sm font-medium text-text-muted">
-            {t('newInvestment.depositSection')}
-          </h2>
+          <h2 className="section-label">{t('newInvestment.depositSection')}</h2>
           <div className="grid gap-4 sm:grid-cols-3">
             <Input
               label={t('newInvestment.depositTotal')}
@@ -354,9 +337,7 @@ export function NewInvestment() {
         </Card>
 
         <Card className="space-y-4 p-5">
-          <h2 className="text-sm font-medium text-text-muted">
-            {t('newInvestment.purchaseSection')}
-          </h2>
+          <h2 className="section-label">{t('newInvestment.purchaseSection')}</h2>
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="space-y-2">
               <Input
@@ -400,9 +381,7 @@ export function NewInvestment() {
         </Card>
 
         <Card className="space-y-4 p-5">
-          <h2 className="text-sm font-medium text-text-muted">
-            {t('newInvestment.residualSection')}
-          </h2>
+          <h2 className="section-label">{t('newInvestment.residualSection')}</h2>
           <p className="text-xs text-text-muted">
             {t('newInvestment.currentResidual', {
               amount: formatCurrency(residualBefore, language),
@@ -448,20 +427,20 @@ export function NewInvestment() {
           </div>
 
           {hasNegativeAvailableMode ? (
-            <p role="alert" className="text-sm text-negative">
+            <p role="alert" className="rounded-md bg-negative-soft px-3 py-2 text-sm text-negative">
               {tErrors('residualNegativeNotAllowed')} {t('newInvestment.negativeResidualHint')}
             </p>
           ) : null}
 
           {commissionFromResidual ? (
-            <div className="rounded-md border border-border bg-surface p-3">
-              <p className="text-xs font-medium">{t('newInvestment.breakdownTitle')}</p>
+            <div className="rounded-md border border-border bg-surface-strong p-3">
+              <p className="section-label">{t('newInvestment.breakdownTitle')}</p>
               <dl className="mt-2 grid gap-2 text-xs sm:grid-cols-3">
                 <div>
                   <dt className="text-text-muted">
                     {t('newInvestment.breakdownPurchaseRemainder')}
                   </dt>
-                  <dd className="font-semibold tabular-nums">
+                  <dd className="font-semibold num">
                     {formatCurrency(purchaseRemainder, language)}
                   </dd>
                 </div>
@@ -469,7 +448,7 @@ export function NewInvestment() {
                   <dt className="text-text-muted">
                     {t('newInvestment.breakdownResidualAfterCommission')}
                   </dt>
-                  <dd className="font-semibold tabular-nums">
+                  <dd className="font-semibold num">
                     {formatCurrency(residualAfterCommission, language)}
                   </dd>
                 </div>
@@ -479,9 +458,7 @@ export function NewInvestment() {
                   </dt>
                   <dd
                     className={
-                      residualValue < 0
-                        ? 'font-semibold tabular-nums text-negative'
-                        : 'font-semibold tabular-nums'
+                      residualValue < 0 ? 'font-semibold num text-negative' : 'font-semibold num'
                     }
                   >
                     {formatCurrency(residualValue, language)}
@@ -501,9 +478,7 @@ export function NewInvestment() {
         </Card>
 
         <Card className="space-y-4 p-5">
-          <h2 className="text-sm font-medium text-text-muted">
-            {t('newInvestment.detailsSection')}
-          </h2>
+          <h2 className="section-label">{t('newInvestment.detailsSection')}</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <Input
               label={t('newInvestment.date')}
@@ -535,7 +510,7 @@ export function NewInvestment() {
         ) : null}
 
         {error ? (
-          <p role="alert" className="text-sm text-negative">
+          <p role="alert" className="rounded-md bg-negative-soft px-3 py-2 text-sm text-negative">
             {error}
           </p>
         ) : null}
@@ -555,6 +530,6 @@ export function NewInvestment() {
           </Button>
         </div>
       </form>
-    </main>
+    </Page>
   );
 }

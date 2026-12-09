@@ -1,7 +1,8 @@
-import { ArrowLeft, ChevronLeft, ChevronRight, Edit2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Edit2 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Page, PageHeader } from '@/components/layout/Page';
 import { ActionMenu } from '@/components/ui/ActionMenu';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -109,18 +110,8 @@ export function History() {
   };
 
   return (
-    <main className="mx-auto flex min-h-full w-full max-w-3xl flex-col gap-5 p-6">
-      <header className="flex items-center gap-3">
-        <button
-          type="button"
-          onClick={() => navigate('/')}
-          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-text-muted transition-colors hover:bg-surface hover:text-text"
-          aria-label={tCommon('back')}
-        >
-          <ArrowLeft aria-hidden="true" className="size-5" />
-        </button>
-        <h1 className="text-2xl font-semibold tracking-tight">{t('history')}</h1>
-      </header>
+    <Page>
+      <PageHeader title={t('history')} backLabel={tCommon('back')} onBack={() => navigate('/')} />
 
       <Card className="p-3">
         <div className="flex items-center gap-2">
@@ -135,7 +126,7 @@ export function History() {
               max={today}
               onChange={handleDateInput}
               aria-label={t('date')}
-              className="min-h-11 w-full max-w-44 rounded-md border border-border bg-surface px-2 py-1 text-sm text-text transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="min-h-11 w-full max-w-44 rounded-md border border-border-strong bg-surface-strong px-3 py-1 text-sm text-text transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             />
           </div>
           <Button
@@ -148,10 +139,10 @@ export function History() {
             <ChevronRight aria-hidden="true" className="size-5" />
           </Button>
         </div>
-        <div className="mt-3 flex gap-2">
+        <div className="mt-3 inline-flex gap-0.5 rounded-md border border-border bg-bg p-0.5">
           <Button
             size="sm"
-            variant={isToday ? 'primary' : 'secondary'}
+            variant={isToday ? 'secondary' : 'ghost'}
             onClick={() => setCurrentDate(today)}
             aria-pressed={isToday}
           >
@@ -159,7 +150,7 @@ export function History() {
           </Button>
           <Button
             size="sm"
-            variant={isYesterday ? 'primary' : 'secondary'}
+            variant={isYesterday ? 'secondary' : 'ghost'}
             onClick={() => setCurrentDate(yesterday)}
             aria-pressed={isYesterday}
           >
@@ -172,11 +163,11 @@ export function History() {
 
       <Card className="p-5 space-y-4" aria-labelledby="expenses-title">
         <header className="flex items-center justify-between gap-3">
-          <h2 id="expenses-title" className="text-sm font-medium text-text-muted">
+          <h2 id="expenses-title" className="section-label">
             {t('listTitle')}
           </h2>
           {!isLoading && !error ? (
-            <span className="text-sm font-semibold tabular-nums text-negative">
+            <span className="num text-sm font-semibold text-negative">
               {formatCurrency(total, language)}
             </span>
           ) : null}
@@ -188,7 +179,7 @@ export function History() {
               {t('loading')}
             </span>
             {[0, 1, 2].map((index) => (
-              <Skeleton key={index} className="h-20 w-full rounded-md" />
+              <Skeleton key={index} className="h-14 w-full rounded-md" />
             ))}
           </div>
         ) : error ? (
@@ -201,9 +192,9 @@ export function History() {
             </Button>
           </div>
         ) : expenses.length === 0 ? (
-          <p className="py-8 text-center text-text-muted">{t('noExpenses')}</p>
+          <p className="py-10 text-center text-sm text-text-muted">{t('noExpenses')}</p>
         ) : (
-          <ul className="space-y-3">
+          <ul className="-my-1 divide-y divide-border">
             {expenses.map((expense) => {
               const category = expense.category ? getCategory(expense.category) : undefined;
               const subcategory =
@@ -216,32 +207,35 @@ export function History() {
               const subcategoryLabel = subcategory ? tCategories(subcategory.labelKey) : null;
 
               return (
-                <li key={expense.id} className="rounded-md border border-border bg-surface p-3">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="truncate font-medium">{categoryLabel}</p>
-                      {subcategoryLabel ? (
-                        <p className="truncate text-xs text-text-muted">{subcategoryLabel}</p>
-                      ) : null}
-                      {expense.note ? (
-                        <p className="mt-1 truncate text-xs text-text-muted">{expense.note}</p>
-                      ) : null}
-                    </div>
-                    <div className="flex flex-col items-end gap-1">
-                      <span className="font-semibold text-negative tabular-nums">
-                        -{formatCurrency(expense.amount, language)}
-                      </span>
-                      <span className="text-xs text-text-muted">
-                        {formatTime(expense.createdAt)}
-                      </span>
-                    </div>
+                <li key={expense.id} className="flex items-center gap-3 py-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="size-2 shrink-0 rounded-full"
+                    style={{ backgroundColor: category?.colorToken ?? 'var(--color-text-muted)' }}
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium">{categoryLabel}</p>
+                    {subcategoryLabel ? (
+                      <p className="truncate text-xs text-text-muted">{subcategoryLabel}</p>
+                    ) : null}
+                    {expense.note ? (
+                      <p className="mt-0.5 truncate text-xs text-text-muted">{expense.note}</p>
+                    ) : null}
                   </div>
-                  <div className="mt-3 flex justify-end">
+                  <div className="flex shrink-0 flex-col items-end gap-0.5">
+                    <span className="num text-sm font-semibold text-negative">
+                      -{formatCurrency(expense.amount, language)}
+                    </span>
+                    <span className="num text-xs text-text-muted">
+                      {formatTime(expense.createdAt)}
+                    </span>
+                  </div>
+                  <div className="-mr-2 shrink-0">
                     <ActionMenu label={t('actions')}>
                       <Link
                         role="menuitem"
                         to={`/expenses/${expense.id}/edit`}
-                        className="flex min-h-11 items-center gap-2 rounded-md px-3 text-sm text-text-muted hover:bg-surface hover:text-text"
+                        className="flex min-h-11 items-center gap-2 rounded-md px-3 text-sm text-text-muted hover:bg-surface-hover hover:text-text"
                       >
                         <Edit2 aria-hidden="true" className="size-4" />
                         {t('edit')}
@@ -250,7 +244,7 @@ export function History() {
                         role="menuitem"
                         type="button"
                         onClick={() => setDeletingId(expense.id)}
-                        className="flex min-h-11 w-full items-center rounded-md px-3 text-sm text-negative hover:bg-surface"
+                        className="flex min-h-11 w-full items-center rounded-md px-3 text-sm text-negative hover:bg-surface-hover"
                       >
                         {t('delete')}
                       </button>
@@ -273,6 +267,6 @@ export function History() {
           }}
         />
       ) : null}
-    </main>
+    </Page>
   );
 }

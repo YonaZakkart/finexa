@@ -1,6 +1,7 @@
 import { Scale, Sparkles, TrendingDown, Wallet } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+import { Page, PageHeader } from '@/components/layout/Page';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { cn } from '@/lib/cn';
@@ -16,16 +17,19 @@ function BalanceCard() {
     currentBalance < 0 ? 'text-negative' : currentBalance > 0 ? 'text-positive' : 'text-text';
 
   return (
-    <Card className="p-5" aria-labelledby="balance-title">
+    <Card className="p-5 sm:p-6" aria-labelledby="balance-title">
       <div className="flex items-center justify-between">
-        <h2 id="balance-title" className="text-sm font-medium text-text-muted">
+        <h2 id="balance-title" className="section-label">
           {t('balance')}
         </h2>
-        <Wallet aria-hidden="true" className="size-5 text-accent" />
+        <Wallet aria-hidden="true" className="size-4 text-accent" />
       </div>
       <p
         aria-live="polite"
-        className={cn('mt-3 text-4xl font-semibold tracking-tight tabular-nums', tone)}
+        className={cn(
+          'num mt-4 text-[1.875rem] leading-tight font-semibold tracking-[-0.02em] lg:text-[2.5rem]',
+          tone
+        )}
       >
         {formatCurrency(currentBalance, language)}
       </p>
@@ -43,16 +47,16 @@ function DebtCard() {
   const tone = totalDebt > 0 ? 'text-negative' : 'text-text-muted';
 
   return (
-    <Card className="p-5" aria-labelledby="debt-title">
+    <Card className="p-4 sm:p-5" aria-labelledby="debt-title">
       <div className="flex items-center justify-between">
-        <h2 id="debt-title" className="text-sm font-medium text-text-muted">
+        <h2 id="debt-title" className="section-label">
           {t('debt')}
         </h2>
-        <TrendingDown aria-hidden="true" className={cn('size-5', tone)} />
+        <TrendingDown aria-hidden="true" className={cn('size-4', tone)} />
       </div>
       <p
         aria-live="polite"
-        className={cn('mt-3 text-xl font-semibold tracking-tight tabular-nums sm:text-2xl', tone)}
+        className={cn('num mt-3 text-lg font-semibold tracking-[-0.02em] sm:text-2xl', tone)}
       >
         {formatCurrency(totalDebt, language)}
       </p>
@@ -66,17 +70,17 @@ function NetCard() {
   const language = useAppStore((state) => state.settings?.language ?? 'es');
 
   return (
-    <Card className="p-5" aria-labelledby="net-title">
+    <Card className="p-4 sm:p-5" aria-labelledby="net-title">
       <div className="flex items-center justify-between">
-        <h2 id="net-title" className="text-sm font-medium text-text-muted">
+        <h2 id="net-title" className="section-label">
           {t('net')}
         </h2>
-        <Scale aria-hidden="true" className="size-5 text-text-muted" />
+        <Scale aria-hidden="true" className="size-4 text-text-muted" />
       </div>
       <p
         aria-live="polite"
         className={cn(
-          'mt-3 text-xl font-semibold tracking-tight tabular-nums sm:text-2xl',
+          'num mt-3 text-lg font-semibold tracking-[-0.02em] sm:text-2xl',
           netBalance < 0 ? 'text-negative' : 'text-text'
         )}
       >
@@ -99,7 +103,7 @@ function EmptyState() {
   return (
     <Card className="p-5">
       <div className="flex items-start gap-3">
-        <Sparkles aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent" />
+        <Sparkles aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-accent" />
         <div>
           <p className="text-sm font-medium">{t('empty.title')}</p>
           <p className="mt-1 text-sm text-text-muted">{t('empty.text')}</p>
@@ -115,16 +119,16 @@ function QuickActions() {
 
   return (
     <Card className="p-5" aria-labelledby="actions-title">
-      <h3 id="actions-title" className="text-sm font-medium text-text-muted">
+      <h3 id="actions-title" className="section-label">
         {t('quickActions')}
       </h3>
-      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <Button variant="secondary" onClick={() => navigate('/money')}>
-          <Wallet aria-hidden="true" className="size-5 text-accent" />
+      <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1">
+        <Button variant="secondary" className="justify-start" onClick={() => navigate('/money')}>
+          <Wallet aria-hidden="true" className="size-4 text-accent" />
           {t('manageMoney')}
         </Button>
-        <Button variant="secondary" onClick={() => navigate('/debts')}>
-          <TrendingDown aria-hidden="true" className="size-5 text-negative" />
+        <Button variant="secondary" className="justify-start" onClick={() => navigate('/debts')}>
+          <TrendingDown aria-hidden="true" className="size-4 text-negative" />
           {t('manageDebts')}
         </Button>
       </div>
@@ -137,20 +141,21 @@ export function Dashboard() {
   const { t: tCommon } = useTranslation('common');
 
   return (
-    <main className="mx-auto flex min-h-full w-full max-w-3xl flex-col gap-5 p-6">
-      <header>
-        <p className="text-xs font-medium tracking-[0.2em] text-text-muted uppercase">
-          {tCommon('appName')}
-        </p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight">{t('title')}</h1>
-      </header>
-      <BalanceCard />
-      <div className="grid grid-cols-2 gap-4">
-        <DebtCard />
-        <NetCard />
+    <Page width="wide">
+      <PageHeader eyebrow={tCommon('appName')} title={t('title')} />
+      <div className="grid gap-4 sm:gap-5 lg:grid-cols-12">
+        <div className="flex flex-col gap-4 sm:gap-5 lg:col-span-8">
+          <BalanceCard />
+          <div className="grid grid-cols-2 gap-4 sm:gap-5">
+            <DebtCard />
+            <NetCard />
+          </div>
+          <EmptyState />
+        </div>
+        <div className="lg:col-span-4">
+          <QuickActions />
+        </div>
       </div>
-      <EmptyState />
-      <QuickActions />
-    </main>
+    </Page>
   );
 }

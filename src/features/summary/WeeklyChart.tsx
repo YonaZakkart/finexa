@@ -10,6 +10,12 @@ import {
   YAxis,
 } from 'recharts';
 import { Card } from '@/components/ui/Card';
+import {
+  CHART_AXIS_TICK,
+  CHART_GRID_STROKE,
+  CHART_LEGEND_STYLE,
+  CHART_TOOLTIP_STYLE,
+} from '@/components/ui/chart-theme';
 import { formatCompactNumber, formatCurrency } from '@/lib/format';
 import type { Language, Transaction } from '@/types';
 import { calculateWeeklyChartData } from './weekly-chart';
@@ -30,7 +36,7 @@ export function WeeklyChart({
   if (data.categories.length === 0) {
     return (
       <Card className="p-5 text-center">
-        <h2 className="text-sm font-medium text-text-muted">{t('weeklyChart')}</h2>
+        <h2 className="section-label">{t('weeklyChart')}</h2>
         <p className="mt-3 text-sm text-text-muted">{t('noWeeklyData')}</p>
       </Card>
     );
@@ -39,40 +45,40 @@ export function WeeklyChart({
   return (
     <Card className="p-5 space-y-4" aria-labelledby="weekly-chart-title">
       <div className="flex items-center justify-between gap-3">
-        <h2 id="weekly-chart-title" className="text-sm font-medium text-text-muted">
+        <h2 id="weekly-chart-title" className="section-label">
           {t('weeklyChart')}
         </h2>
-        <span className="text-sm font-semibold tabular-nums text-negative">
+        <span className="num text-sm font-semibold text-negative">
           {formatCurrency(data.total, language)}
         </span>
       </div>
       <div className="h-64 w-full" role="img" aria-label={t('weeklyChart')}>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data.rows} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.08)" />
-            <XAxis dataKey="label" tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }} />
+            <CartesianGrid stroke={CHART_GRID_STROKE} vertical={false} />
+            <XAxis dataKey="label" tick={CHART_AXIS_TICK} axisLine={false} tickLine={false} />
             <YAxis
               width={48}
-              tick={{ fill: 'var(--color-text-muted)', fontSize: 12 }}
+              tick={CHART_AXIS_TICK}
+              axisLine={false}
+              tickLine={false}
               tickFormatter={(value) => formatCompactNumber(Number(value), language)}
             />
             <Tooltip
-              contentStyle={{
-                background: 'var(--color-bg-elevated)',
-                border: '1px solid var(--color-border-strong)',
-                borderRadius: 8,
-                color: 'var(--color-text)',
-              }}
-              labelStyle={{ color: 'var(--color-text)' }}
-              itemStyle={{ color: 'var(--color-text)' }}
+              {...CHART_TOOLTIP_STYLE}
+              cursor={{ fill: 'var(--color-surface-hover)' }}
               formatter={(value, name) => [
                 formatCurrency(Number(value), language),
                 tCategories(String(name)),
               ]}
             />
             <Legend
-              wrapperStyle={{ color: 'var(--color-text)' }}
-              formatter={(value) => <span className="text-text">{tCategories(String(value))}</span>}
+              iconType="circle"
+              iconSize={8}
+              wrapperStyle={CHART_LEGEND_STYLE}
+              formatter={(value) => (
+                <span className="text-text-muted">{tCategories(String(value))}</span>
+              )}
             />
             {data.categories.map((category) => (
               <Bar
@@ -81,7 +87,7 @@ export function WeeklyChart({
                 stackId="week"
                 fill={category.colorToken}
                 name={category.labelKey}
-                radius={[2, 2, 0, 0]}
+                maxBarSize={36}
                 isAnimationActive={false}
               />
             ))}

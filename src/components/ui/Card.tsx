@@ -7,9 +7,6 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
 
 export function Card({ className, strength = 'default', ...props }: CardProps) {
   return (
-    <div
-      className={cn('glass-card', strength === 'strong' && 'glass-card--strong', className)}
-      {...props}
-    />
+    <div className={cn('card', strength === 'strong' && 'card--raised', className)} {...props} />
   );
 }

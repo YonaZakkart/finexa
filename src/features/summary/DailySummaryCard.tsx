@@ -20,22 +20,24 @@ export function DailySummaryCard({
 
   return (
     <Card className="p-5" aria-labelledby="daily-summary-title">
-      <h2 id="daily-summary-title" className="text-sm font-medium text-text-muted">
+      <h2 id="daily-summary-title" className="section-label">
         {t('dailySummary')}
       </h2>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-xs text-text-muted">{t('totalSpent')}</p>
-          <p className="text-2xl font-semibold tracking-tight tabular-nums text-negative">
+          <p className="num mt-1 text-2xl font-semibold tracking-[-0.02em] text-negative">
             {formatCurrency(summary.total, language)}
           </p>
         </div>
         <div className="text-right">
           <p className="text-xs text-text-muted">{t('dominantCategory')}</p>
-          <p className="text-sm font-semibold">{dominantLabel}</p>
+          <p className="mt-1 text-sm font-semibold">{dominantLabel}</p>
         </div>
       </div>
-      <p className="mt-2 text-xs text-text-muted">{t('expenseCount', { count: summary.count })}</p>
+      <p className="num mt-3 border-t border-border pt-3 text-xs text-text-muted">
+        {t('expenseCount', { count: summary.count })}
+      </p>
     </Card>
   );
 }

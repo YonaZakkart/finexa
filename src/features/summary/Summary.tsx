@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
+import { Page, PageHeader } from '@/components/layout/Page';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Skeleton } from '@/components/ui/Skeleton';
@@ -36,28 +37,31 @@ export function Summary() {
   );
 
   return (
-    <main className="mx-auto flex min-h-full w-full max-w-3xl flex-col gap-5 p-6">
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight">{t('title')}</h1>
-      </header>
+    <Page>
+      <PageHeader title={t('title')} />
 
       <DailySummaryCard expenses={todayExpenses} language={language} />
 
-      <Card className="p-4 space-y-3" aria-labelledby="charts-title">
-        <h2 id="charts-title" className="text-sm font-medium text-text-muted">
+      <Card
+        className="flex flex-wrap items-center justify-between gap-3 p-3 pl-5"
+        aria-labelledby="charts-title"
+      >
+        <h2 id="charts-title" className="section-label">
           {t('charts')}
         </h2>
-        <div className="flex gap-2">
+        <div className="inline-flex gap-0.5 rounded-md border border-border bg-bg p-0.5">
           <Button
             size="sm"
-            variant={view === 'weekly' ? 'primary' : 'secondary'}
+            variant={view === 'weekly' ? 'secondary' : 'ghost'}
+            aria-pressed={view === 'weekly'}
             onClick={() => setSearchParams({ view: 'weekly' })}
           >
             {t('weeklyChart')}
           </Button>
           <Button
             size="sm"
-            variant={view === 'daily' ? 'primary' : 'secondary'}
+            variant={view === 'daily' ? 'secondary' : 'ghost'}
+            aria-pressed={view === 'daily'}
             onClick={() => setSearchParams({ view: 'daily' })}
           >
             {t('dailyChart')}
@@ -76,6 +80,6 @@ export function Summary() {
           <DailyChart expenses={todayExpenses} language={language} />
         )}
       </Suspense>
-    </main>
+    </Page>
   );
 }

@@ -16,7 +16,7 @@ export const categories: Category[] = [
   {
     id: 'mobility',
     labelKey: 'mobility',
-    colorToken: '#3b82f6',
+    colorToken: '#6b8fc7',
     subcategories: [
       { id: 'mobility.public_transport', labelKey: 'subcategories.mobility.public_transport' },
       { id: 'mobility.fuel', labelKey: 'subcategories.mobility.fuel' },
@@ -27,7 +27,7 @@ export const categories: Category[] = [
   {
     id: 'daily',
     labelKey: 'daily',
-    colorToken: '#10b981',
+    colorToken: '#c8a96a',
     subcategories: [
       { id: 'daily.food', labelKey: 'subcategories.daily.food' },
       { id: 'daily.coffee_snacks', labelKey: 'subcategories.daily.coffee_snacks' },
@@ -37,7 +37,7 @@ export const categories: Category[] = [
   {
     id: 'utilities',
     labelKey: 'utilities',
-    colorToken: '#f59e0b',
+    colorToken: '#d08a4e',
     subcategories: [
       { id: 'utilities.water', labelKey: 'subcategories.utilities.water' },
       { id: 'utilities.electricity', labelKey: 'subcategories.utilities.electricity' },
@@ -49,7 +49,7 @@ export const categories: Category[] = [
   {
     id: 'personal',
     labelKey: 'personal',
-    colorToken: '#ec4899',
+    colorToken: '#b87c9e',
     subcategories: [
       { id: 'personal.clothing', labelKey: 'subcategories.personal.clothing' },
       { id: 'personal.accessories', labelKey: 'subcategories.personal.accessories' },
@@ -60,7 +60,7 @@ export const categories: Category[] = [
   {
     id: 'health',
     labelKey: 'health',
-    colorToken: '#ef4444',
+    colorToken: '#c76f6f',
     subcategories: [
       {
         id: 'health.medical_consultation',
@@ -74,7 +74,7 @@ export const categories: Category[] = [
   {
     id: 'pets',
     labelKey: 'pets',
-    colorToken: '#8b5cf6',
+    colorToken: '#8f7cc0',
     subcategories: [
       { id: 'pets.food', labelKey: 'subcategories.pets.food' },
       { id: 'pets.medicine', labelKey: 'subcategories.pets.medicine' },
@@ -85,7 +85,7 @@ export const categories: Category[] = [
   {
     id: 'hobby',
     labelKey: 'hobby',
-    colorToken: '#06b6d4',
+    colorToken: '#5aa6b5',
     subcategories: [
       { id: 'hobby.purchases', labelKey: 'subcategories.hobby.purchases' },
       { id: 'hobby.repairs', labelKey: 'subcategories.hobby.repairs' },
@@ -96,7 +96,7 @@ export const categories: Category[] = [
   {
     id: 'subscriptions',
     labelKey: 'subscriptions',
-    colorToken: '#84cc16',
+    colorToken: '#8daa5b',
     subcategories: [
       {
         id: 'subscriptions.entertainment',
@@ -111,7 +111,7 @@ export const categories: Category[] = [
   {
     id: 'work',
     labelKey: 'work',
-    colorToken: '#6366f1',
+    colorToken: '#7a86b8',
     subcategories: [
       { id: 'work.tools', labelKey: 'subcategories.work.tools' },
       { id: 'work.repairs', labelKey: 'subcategories.work.repairs' },
@@ -122,7 +122,7 @@ export const categories: Category[] = [
   {
     id: 'tech',
     labelKey: 'tech',
-    colorToken: '#14b8a6',
+    colorToken: '#4f9e8a',
     subcategories: [
       { id: 'tech.hardware', labelKey: 'subcategories.tech.hardware' },
       { id: 'tech.software', labelKey: 'subcategories.tech.software' },
@@ -133,7 +133,7 @@ export const categories: Category[] = [
   {
     id: 'housing',
     labelKey: 'housing',
-    colorToken: '#f97316',
+    colorToken: '#a8896b',
     subcategories: [
       { id: 'housing.rent', labelKey: 'subcategories.housing.rent' },
       { id: 'housing.maintenance', labelKey: 'subcategories.housing.maintenance' },
@@ -143,7 +143,7 @@ export const categories: Category[] = [
   {
     id: 'education',
     labelKey: 'education',
-    colorToken: '#eab308',
+    colorToken: '#cfc27a',
     subcategories: [
       { id: 'education.courses', labelKey: 'subcategories.education.courses' },
       { id: 'education.books', labelKey: 'subcategories.education.books' },
@@ -153,7 +153,7 @@ export const categories: Category[] = [
   {
     id: 'other',
     labelKey: 'other',
-    colorToken: '#94a3b8',
+    colorToken: '#6b7280',
     subcategories: [],
   },
 ];

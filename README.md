@@ -3,7 +3,8 @@
 Personal finance PWA focused on daily expenses, balance, debt control and investment
 portfolio monitoring. Mobile-first, offline-first and installable.
 
-> Status: 0.4.0 — PWA performance, investment movements, portfolio CRUD and balance chart.
+> Status: 0.5.0 — Complete UI/UX redesign: institutional dark theme, responsive app shell and
+> tabular financial data.
 
 ## Features
 
@@ -15,7 +16,10 @@ portfolio monitoring. Mobile-first, offline-first and installable.
 - Money management panel for income, adjustments and investment movements.
 - Fast panel switching: lazy routes with skeletons, prefetched panels, cached
   formatters and no per-card backdrop blur.
-- Offline-first PWA, Spanish/English and the glass-dark theme.
+- Offline-first PWA, Spanish/English.
+- Institutional dark design system: layered obsidian surfaces, hairline borders, a
+  champagne-gold accent, semantic colors reserved for financial deltas, Inter with tabular
+  numerals, and a mobile-first layout from 360 px to 1440 px.
 
 ## Stack
 

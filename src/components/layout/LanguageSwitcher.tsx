@@ -26,12 +26,12 @@ export function LanguageSwitcher() {
   };
 
   return (
-    <label className="flex items-center gap-2 text-xs text-text-muted">
+    <label className="flex items-center gap-2 text-sm text-text-muted">
       <span className="sr-only">{t('language')}</span>
       <select
         value={current}
         onChange={handleChange}
-        className="min-h-11 cursor-pointer rounded-md border border-border bg-surface px-2 text-xs text-text transition-colors focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="min-h-11 w-full cursor-pointer rounded-md border border-border-strong bg-surface-strong px-3 text-sm text-text transition-colors duration-150 hover:border-text-muted/40 focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         {SUPPORTED_LANGUAGES.map((language) => (
           <option key={language} value={language}>

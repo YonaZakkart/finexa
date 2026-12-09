@@ -28,9 +28,9 @@ export function OfflineIndicator() {
   return (
     <div
       role="status"
-      className="flex items-center gap-2 border-b border-border bg-surface px-4 py-2 text-sm text-text-muted"
+      className="flex items-center gap-2 border-b border-border bg-warning-soft px-4 py-2 text-sm text-text lg:px-8"
     >
-      <WifiOff aria-hidden="true" className="size-4 shrink-0 text-accent" />
+      <WifiOff aria-hidden="true" className="size-4 shrink-0 text-warning" />
       <p>{t('offline')}</p>
     </div>
   );
