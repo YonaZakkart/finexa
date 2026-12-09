@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
 import { Card } from '@/components/ui/Card';
+import { CHART_LEGEND_STYLE, CHART_TOOLTIP_STYLE } from '@/components/ui/chart-theme';
 import { formatCurrency } from '@/lib/format';
 import type { Language, Transaction } from '@/types';
 import { calculateDailyCategoryData } from './daily-chart';
@@ -25,7 +26,7 @@ export function DailyChart({
   if (chartData.length === 0) {
     return (
       <Card className="p-5 text-center">
-        <h2 className="text-sm font-medium text-text-muted">{t('dailyChart')}</h2>
+        <h2 className="section-label">{t('dailyChart')}</h2>
         <p className="mt-3 text-sm text-text-muted">{t('noDailyData')}</p>
       </Card>
     );
@@ -34,10 +35,10 @@ export function DailyChart({
   return (
     <Card className="p-5 space-y-4" aria-labelledby="daily-chart-title">
       <div className="flex items-center justify-between gap-3">
-        <h2 id="daily-chart-title" className="text-sm font-medium text-text-muted">
+        <h2 id="daily-chart-title" className="section-label">
           {t('dailyChart')}
         </h2>
-        <span className="text-sm font-semibold tabular-nums text-negative">
+        <span className="num text-sm font-semibold text-negative">
           {formatCurrency(data.total, language)}
         </span>
       </div>
@@ -50,7 +51,9 @@ export function DailyChart({
               nameKey="name"
               innerRadius="55%"
               outerRadius="80%"
-              paddingAngle={2}
+              paddingAngle={1}
+              stroke="var(--color-surface)"
+              strokeWidth={2}
               isAnimationActive={false}
             >
               {chartData.map((slice) => (
@@ -58,14 +61,7 @@ export function DailyChart({
               ))}
             </Pie>
             <Tooltip
-              contentStyle={{
-                background: 'var(--color-bg-elevated)',
-                border: '1px solid var(--color-border-strong)',
-                borderRadius: 8,
-                color: 'var(--color-text)',
-              }}
-              labelStyle={{ color: 'var(--color-text)' }}
-              itemStyle={{ color: 'var(--color-text)' }}
+              {...CHART_TOOLTIP_STYLE}
               formatter={(value, name) => {
                 const slice = chartData.find((item) => item.name === name);
 
@@ -76,8 +72,12 @@ export function DailyChart({
               }}
             />
             <Legend
-              wrapperStyle={{ color: 'var(--color-text)' }}
-              formatter={(value) => <span className="text-text">{tCategories(String(value))}</span>}
+              iconType="circle"
+              iconSize={8}
+              wrapperStyle={CHART_LEGEND_STYLE}
+              formatter={(value) => (
+                <span className="text-text-muted">{tCategories(String(value))}</span>
+              )}
             />
           </PieChart>
         </ResponsiveContainer>

@@ -42,21 +42,26 @@ export function Summary() {
 
       <DailySummaryCard expenses={todayExpenses} language={language} />
 
-      <Card className="p-4 space-y-3" aria-labelledby="charts-title">
-        <h2 id="charts-title" className="text-sm font-medium text-text-muted">
+      <Card
+        className="flex flex-wrap items-center justify-between gap-3 p-3 pl-5"
+        aria-labelledby="charts-title"
+      >
+        <h2 id="charts-title" className="section-label">
           {t('charts')}
         </h2>
-        <div className="flex gap-2">
+        <div className="inline-flex gap-0.5 rounded-md border border-border bg-bg p-0.5">
           <Button
             size="sm"
-            variant={view === 'weekly' ? 'primary' : 'secondary'}
+            variant={view === 'weekly' ? 'secondary' : 'ghost'}
+            aria-pressed={view === 'weekly'}
             onClick={() => setSearchParams({ view: 'weekly' })}
           >
             {t('weeklyChart')}
           </Button>
           <Button
             size="sm"
-            variant={view === 'daily' ? 'primary' : 'secondary'}
+            variant={view === 'daily' ? 'secondary' : 'ghost'}
+            aria-pressed={view === 'daily'}
             onClick={() => setSearchParams({ view: 'daily' })}
           >
             {t('dailyChart')}
