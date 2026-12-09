@@ -55,14 +55,14 @@ export function Modal({
       }}
       onClick={handleBackdropClick}
       className={cn(
-        'm-auto w-[min(90vw,32rem)] border-0 bg-transparent p-0 text-text backdrop:bg-black/70 backdrop:backdrop-blur-sm',
+        'mx-0 mt-auto mb-0 w-full max-w-none border-0 bg-transparent p-0 text-text backdrop:bg-black/70 sm:m-auto sm:w-[min(calc(100vw-2rem),32.5rem)]',
         className
       )}
     >
-      <div className="glass-card glass-card--strong max-h-[90dvh] overflow-y-auto bg-bg-elevated p-5">
+      <div className="max-h-[92dvh] overflow-y-auto rounded-t-xl border border-b-0 border-border-strong bg-bg-elevated p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-overlay sm:rounded-lg sm:border-b sm:p-6">
         <div className="flex items-start justify-between gap-4">
-          <div>
-            <h2 id={titleId} className="text-lg font-semibold">
+          <div className="min-w-0 pt-1.5">
+            <h2 id={titleId} className="text-lg font-semibold tracking-[-0.01em]">
               {title}
             </h2>
             {description ? <p className="mt-1 text-sm text-text-muted">{description}</p> : null}
@@ -71,14 +71,18 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label={closeLabel}
-            className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-text-muted transition-colors hover:bg-surface hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-text-muted transition-colors hover:bg-surface-hover hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <X aria-hidden="true" className="size-5" />
           </button>
         </div>
 
         {children ? <div className="mt-4">{children}</div> : null}
-        {footer ? <div className="mt-5 flex flex-wrap justify-end gap-2">{footer}</div> : null}
+        {footer ? (
+          <div className="mt-6 flex flex-col-reverse gap-2 border-t border-border pt-4 sm:flex-row sm:flex-wrap sm:justify-end">
+            {footer}
+          </div>
+        ) : null}
       </div>
     </dialog>
   );

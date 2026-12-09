@@ -51,7 +51,7 @@ function renderDebts() {
 }
 
 function cardFor(title: string): HTMLElement {
-  return screen.getByRole('heading', { name: title }).closest('.glass-card') as HTMLElement;
+  return screen.getByRole('heading', { name: title }).closest('.card') as HTMLElement;
 }
 
 beforeEach(() => {
