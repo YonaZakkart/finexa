@@ -1,7 +1,8 @@
-import { ArrowLeft, PlusCircle, Wallet } from 'lucide-react';
+import { PlusCircle, Wallet } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+import { Page, PageHeader } from '@/components/layout/Page';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { MoneyModal } from '@/features/dashboard/MoneyModal';
@@ -45,21 +46,13 @@ export function Money() {
   );
 
   return (
-    <main className="mx-auto flex min-h-full w-full max-w-3xl flex-col gap-5 p-6">
-      <header className="flex items-center gap-3">
-        <button
-          type="button"
-          onClick={() => navigate('/')}
-          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-text-muted transition-colors hover:bg-surface hover:text-text"
-          aria-label={tCommon('back')}
-        >
-          <ArrowLeft aria-hidden="true" className="size-5" />
-        </button>
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">{t('moneyPage.title')}</h1>
-          <p className="mt-1 text-sm text-text-muted">{t('moneyPage.subtitle')}</p>
-        </div>
-      </header>
+    <Page>
+      <PageHeader
+        title={t('moneyPage.title')}
+        description={t('moneyPage.subtitle')}
+        backLabel={tCommon('back')}
+        onBack={() => navigate('/')}
+      />
 
       <Card className="p-5" aria-labelledby="money-balance-title">
         <div className="flex items-center justify-between">
@@ -127,6 +120,6 @@ export function Money() {
       </Card>
 
       {open ? <MoneyModal onClose={() => setOpen(false)} /> : null}
-    </main>
+    </Page>
   );
 }

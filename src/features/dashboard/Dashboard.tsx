@@ -1,6 +1,7 @@
 import { Scale, Sparkles, TrendingDown, Wallet } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+import { Page, PageHeader } from '@/components/layout/Page';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { cn } from '@/lib/cn';
@@ -137,13 +138,8 @@ export function Dashboard() {
   const { t: tCommon } = useTranslation('common');
 
   return (
-    <main className="mx-auto flex min-h-full w-full max-w-3xl flex-col gap-5 p-6">
-      <header>
-        <p className="text-xs font-medium tracking-[0.2em] text-text-muted uppercase">
-          {tCommon('appName')}
-        </p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight">{t('title')}</h1>
-      </header>
+    <Page width="wide">
+      <PageHeader eyebrow={tCommon('appName')} title={t('title')} />
       <BalanceCard />
       <div className="grid grid-cols-2 gap-4">
         <DebtCard />
@@ -151,6 +147,6 @@ export function Dashboard() {
       </div>
       <EmptyState />
       <QuickActions />
-    </main>
+    </Page>
   );
 }

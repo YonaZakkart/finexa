@@ -2,6 +2,7 @@ import { Briefcase, ChartPie, History, PlusCircle } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+import { Page, PageHeader } from '@/components/layout/Page';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
@@ -161,28 +162,26 @@ export function Investments() {
   };
 
   return (
-    <main className="mx-auto flex min-h-full w-full max-w-3xl flex-col gap-5 p-6">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <p className="text-xs font-medium tracking-[0.2em] text-text-muted uppercase">
-            {tCommon('appName')}
-          </p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight">{t('title')}</h1>
-          <p className="mt-1 text-sm text-text-muted">{t('subtitle')}</p>
-        </div>
-        <div className="flex flex-wrap gap-2 self-start sm:shrink-0">
-          <Button variant="secondary" size="sm" onClick={() => navigate('/investments/history')}>
-            <History aria-hidden="true" className="size-4" />
-            {t('history.short')}
-          </Button>
-          {portfolios.length > 0 ? (
-            <Button variant="secondary" size="sm" onClick={() => setNewPortfolioOpen(true)}>
-              <PlusCircle aria-hidden="true" className="size-4" />
-              {t('newPortfolio')}
+    <Page width="wide">
+      <PageHeader
+        eyebrow={tCommon('appName')}
+        title={t('title')}
+        description={t('subtitle')}
+        actions={
+          <>
+            <Button variant="secondary" size="sm" onClick={() => navigate('/investments/history')}>
+              <History aria-hidden="true" className="size-4" />
+              {t('history.short')}
             </Button>
-          ) : null}
-        </div>
-      </header>
+            {portfolios.length > 0 ? (
+              <Button variant="secondary" size="sm" onClick={() => setNewPortfolioOpen(true)}>
+                <PlusCircle aria-hidden="true" className="size-4" />
+                {t('newPortfolio')}
+              </Button>
+            ) : null}
+          </>
+        }
+      />
 
       {notice ? (
         <p role="status" className="text-sm font-medium text-positive">
@@ -269,6 +268,6 @@ export function Investments() {
           onConfirm={handleDelete}
         />
       ) : null}
-    </main>
+    </Page>
   );
 }

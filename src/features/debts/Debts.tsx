@@ -1,7 +1,8 @@
-import { ArrowLeft, CheckCircle2, PlusCircle, TrendingDown } from 'lucide-react';
+import { CheckCircle2, PlusCircle, TrendingDown } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+import { Page, PageHeader } from '@/components/layout/Page';
 import { ActionMenu } from '@/components/ui/ActionMenu';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -36,18 +37,8 @@ export function Debts() {
   const totalTone = totalDebt > 0 ? 'text-negative' : 'text-text-muted';
 
   return (
-    <main className="mx-auto flex min-h-full w-full max-w-3xl flex-col gap-5 p-6">
-      <header className="flex items-center gap-3">
-        <button
-          type="button"
-          onClick={() => navigate('/')}
-          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-text-muted transition-colors hover:bg-surface hover:text-text"
-          aria-label={tCommon('back')}
-        >
-          <ArrowLeft aria-hidden="true" className="size-5" />
-        </button>
-        <h1 className="text-2xl font-semibold tracking-tight">{t('title')}</h1>
-      </header>
+    <Page>
+      <PageHeader title={t('title')} backLabel={tCommon('back')} onBack={() => navigate('/')} />
 
       <Card className="p-5" aria-labelledby="total-title">
         <div className="flex items-center justify-between">
@@ -202,6 +193,6 @@ export function Debts() {
         />
       ) : null}
       {payingDebt ? <PayDebtDialog debt={payingDebt} onClose={() => setPayingDebt(null)} /> : null}
-    </main>
+    </Page>
   );
 }

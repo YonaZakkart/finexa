@@ -1,7 +1,8 @@
-import { ArrowLeft, ChevronLeft, ChevronRight, Edit2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Edit2 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Page, PageHeader } from '@/components/layout/Page';
 import { ActionMenu } from '@/components/ui/ActionMenu';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -109,18 +110,8 @@ export function History() {
   };
 
   return (
-    <main className="mx-auto flex min-h-full w-full max-w-3xl flex-col gap-5 p-6">
-      <header className="flex items-center gap-3">
-        <button
-          type="button"
-          onClick={() => navigate('/')}
-          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-text-muted transition-colors hover:bg-surface hover:text-text"
-          aria-label={tCommon('back')}
-        >
-          <ArrowLeft aria-hidden="true" className="size-5" />
-        </button>
-        <h1 className="text-2xl font-semibold tracking-tight">{t('history')}</h1>
-      </header>
+    <Page>
+      <PageHeader title={t('history')} backLabel={tCommon('back')} onBack={() => navigate('/')} />
 
       <Card className="p-3">
         <div className="flex items-center gap-2">
@@ -273,6 +264,6 @@ export function History() {
           }}
         />
       ) : null}
-    </main>
+    </Page>
   );
 }
