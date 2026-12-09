@@ -56,14 +56,14 @@ export function Money() {
 
       <Card className="p-5" aria-labelledby="money-balance-title">
         <div className="flex items-center justify-between">
-          <h2 id="money-balance-title" className="text-sm font-medium text-text-muted">
+          <h2 id="money-balance-title" className="section-label">
             {t('balance')}
           </h2>
-          <Wallet aria-hidden="true" className="size-5 text-accent" />
+          <Wallet aria-hidden="true" className="size-4 text-accent" />
         </div>
         <p
           className={cn(
-            'mt-3 text-4xl font-semibold tracking-tight tabular-nums',
+            'num mt-4 text-[1.875rem] leading-tight font-semibold lg:text-[2.5rem] tracking-[-0.02em]',
             balance < 0 ? 'text-negative' : balance > 0 ? 'text-positive' : 'text-text'
           )}
         >
@@ -76,19 +76,19 @@ export function Money() {
       </Card>
 
       <Card className="p-5" aria-labelledby="money-movements-title">
-        <h2 id="money-movements-title" className="text-sm font-medium text-text-muted">
+        <h2 id="money-movements-title" className="section-label">
           {t('moneyPage.movements')}
         </h2>
         {movements.length === 0 ? (
-          <p className="py-6 text-center text-sm text-text-muted">{t('moneyPage.empty')}</p>
+          <p className="py-10 text-center text-sm text-text-muted">{t('moneyPage.empty')}</p>
         ) : (
-          <ul className="mt-3 space-y-2">
+          <ul className="mt-2 divide-y divide-border">
             {movements.map((transaction) => (
-              <li key={transaction.id} className="rounded-md border border-border bg-surface p-3">
+              <li key={transaction.id} className="py-3">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="text-sm font-medium">{t(MOVEMENT_LABELS[transaction.type])}</p>
-                    <p className="mt-1 text-xs text-text-muted">
+                    <p className="num mt-0.5 text-xs text-text-muted">
                       {formatDate(transaction.date, language)}
                     </p>
                     {transaction.note ? (
@@ -102,7 +102,7 @@ export function Money() {
                   </div>
                   <p
                     className={cn(
-                      'shrink-0 text-sm font-semibold tabular-nums',
+                      'num shrink-0 text-sm font-semibold',
                       transaction.affectsBalance === false
                         ? 'text-text-muted'
                         : transaction.direction === 'credit'
