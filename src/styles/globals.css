@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @import "./tokens.css";
-@import "./glass.css";
+@import "./surfaces.css";
 
 :root {
   color-scheme: dark;
@@ -16,12 +16,12 @@ body {
   margin: 0;
   min-height: 100dvh;
   background-color: var(--color-bg);
-  background-image: var(--gradient-bg);
-  background-repeat: no-repeat;
-  background-size: cover;
   color: var(--color-text);
   font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
@@ -32,27 +32,25 @@ textarea {
   font: inherit;
 }
 
+table,
+dd,
+data,
+time {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
 ::selection {
-  background: rgb(45 212 191 / 0.3);
+  background: rgb(200 169 106 / 0.3);
+  color: var(--color-text);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-select {
+select,
+input[type="date"] {
   color-scheme: dark;
 }
 
@@ -64,10 +62,6 @@ select option {
 select option:checked {
   background-color: var(--color-accent);
   color: var(--color-text-inverse);
-}
-
-input[type="date"] {
-  color-scheme: dark;
 }
 
 @media (prefers-reduced-motion: reduce) {

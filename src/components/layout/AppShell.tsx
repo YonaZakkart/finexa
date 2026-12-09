@@ -101,7 +101,7 @@ function TopNav({
   const location = useLocation();
 
   return (
-    <header className="z-40 glass-card glass-card--strong border-b border-border px-3 py-2 sm:px-6">
+    <header className="z-40 border-b border-border bg-bg-elevated px-3 py-2 sm:px-6">
       <nav
         className="mx-auto flex max-w-5xl items-center gap-2"
         aria-label={tCommon('mainNavigation')}
@@ -327,7 +327,7 @@ function DesktopSidebar({
   return (
     <aside
       className={cn(
-        'hidden shrink-0 flex-col overflow-hidden border-r border-border glass-card glass-card--strong transition-[width] duration-200 ease-out lg:flex',
+        'hidden shrink-0 flex-col overflow-hidden border-r border-border bg-bg-elevated transition-[width] duration-200 ease-out lg:flex',
         collapsed ? 'w-16' : 'w-64'
       )}
       aria-label={t('sideNavigation')}
@@ -378,7 +378,7 @@ function BottomNav() {
 
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-40 glass-card glass-card--strong border-t border-border bg-bg-elevated pb-[env(safe-area-inset-bottom)] lg:hidden"
+      className="fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-bg-elevated pb-[env(safe-area-inset-bottom)] lg:hidden"
       aria-label={tCommon('bottomNavigation')}
     >
       <div className="flex items-center justify-around h-14">
@@ -415,7 +415,7 @@ function Footer() {
   const { t } = useTranslation('common');
 
   return (
-    <footer className="glass-card border-t border-border px-4 py-3" role="contentinfo">
+    <footer className="border-t border-border px-4 py-3" role="contentinfo">
       <p className="text-center text-xs text-text-muted">
         {t('version')} {__APP_VERSION__}
       </p>

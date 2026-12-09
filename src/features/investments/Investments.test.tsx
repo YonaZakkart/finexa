@@ -69,7 +69,7 @@ function renderPage() {
 
 function cardForPortfolio(name: string): HTMLElement {
   const link = screen.getByRole('link', { name: new RegExp(`^${name} —`) });
-  return link.closest('.glass-card') as HTMLElement;
+  return link.closest('.card') as HTMLElement;
 }
 
 beforeEach(() => {
@@ -153,7 +153,7 @@ describe('Investments', () => {
 
     renderPage();
 
-    const totalsCard = screen.getByRole('heading', { name: 'Totales' }).closest('.glass-card');
+    const totalsCard = screen.getByRole('heading', { name: 'Totales' }).closest('.card');
     expect(totalsCard).not.toBeNull();
     expect(within(totalsCard as HTMLElement).getByText(/^232,00\s*US\$$/)).toBeInTheDocument();
     expect(within(totalsCard as HTMLElement).getByText(/^240,00\s*US\$$/)).toBeInTheDocument();

@@ -6,16 +6,18 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: 'bg-accent text-text-inverse hover:bg-accent-strong',
-  secondary: 'border border-border bg-surface text-text hover:bg-surface-strong',
-  ghost: 'text-text-muted hover:bg-surface hover:text-text',
-  danger: 'bg-negative text-text-inverse hover:bg-negative/90',
+  primary: 'bg-accent text-text-inverse hover:bg-accent-strong active:bg-accent-strong',
+  secondary:
+    'border border-border-strong bg-surface-strong text-text hover:border-text-muted/40 hover:bg-surface-hover',
+  ghost: 'text-text-muted hover:bg-surface-hover hover:text-text',
+  danger:
+    'border border-negative/50 bg-negative-soft text-negative hover:border-negative hover:bg-negative/20',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'min-h-11 px-3 text-xs',
+  sm: 'min-h-11 px-3 text-sm',
   md: 'min-h-11 px-4 text-sm',
-  lg: 'min-h-12 px-5 text-base',
+  lg: 'min-h-12 px-5 text-[0.9375rem]',
 };
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -42,7 +44,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       ref={ref}
       type={type}
       className={cn(
-        'inline-flex cursor-pointer items-center justify-center gap-2 rounded-md font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50',
+        'inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-md font-medium tracking-[-0.005em] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50',
         variantClasses[variant],
         sizeClasses[size],
         className

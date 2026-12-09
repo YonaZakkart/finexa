@@ -66,7 +66,7 @@ function renderDetail(path = '/investments/p1', state?: { investmentCreated?: bo
 
 function cardFor(title: string): HTMLElement {
   const heading = screen.getByRole('heading', { name: title });
-  return heading.closest('.glass-card') as HTMLElement;
+  return heading.closest('.card') as HTMLElement;
 }
 
 beforeEach(() => {
